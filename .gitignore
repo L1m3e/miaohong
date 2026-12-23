@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+.DS_Store
+*.log
+
+# 服务器地址和密钥路径，只留在本机
+.env*
+!.env.deploy.example
+*.pem
+
+.claude/settings.local.json

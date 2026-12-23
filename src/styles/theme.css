@@ -1,0 +1,10 @@
+/* 默认主题。其他主题以后用 [data-theme='…'] 覆盖同一组变量。 */
+:root {
+  --paper: #f6f2ea;
+  --wash: #eee7d9;
+  --rule: #ddd5c6;
+  --ink: #1f1b16;
+  --ink-muted: #6b6153;
+  --ink-template: #857a69;
+  --cinnabar: #a63a24;
+}

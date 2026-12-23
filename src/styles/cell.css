@@ -1,0 +1,70 @@
+/*
+ * 字格：上面是拼音，中间是汉字，下面留给打出来的内容。
+ * 所有尺寸都用汉字字号的 em，改 --hanzi-size 就能整体缩放。
+ *
+ * 宽度 1.5em 的来历：chuáng 是最宽的拼音，宽 3.53 倍拼音字号。
+ * 拼音字号是 0.36em，所以它占 1.27em，相邻两个字之间还剩 0.23em。
+ */
+.cells {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--hanzi-size);
+}
+
+.cell {
+  --pinyin-scale: 0.36;
+  display: grid;
+  flex: none;
+  width: 1.5em;
+  grid-template-rows: 0.62em 1.5em 0.62em;
+  justify-items: center;
+  color: var(--ink);
+}
+
+.cell-pinyin {
+  align-self: end;
+  font-family: var(--font-latin);
+  font-size: calc(var(--pinyin-scale) * 1em);
+  line-height: 1.3;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.cell-char {
+  width: 100%;
+  font-family: var(--font-hanzi);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.cell[data-state='todo'] .cell-char,
+.cell[data-state='current'] .cell-char {
+  color: var(--ink-template);
+}
+
+/* 当前位置画成田字格，不只靠颜色区分。 */
+.cell[data-state='current'] .cell-char {
+  --guide: color-mix(in srgb, var(--ink-template) 55%, transparent);
+  background:
+    repeating-linear-gradient(to right, var(--guide) 0 3px, transparent 3px 7px) 0 50% / 100% 1px no-repeat,
+    repeating-linear-gradient(to bottom, var(--guide) 0 3px, transparent 3px 7px) 50% 0 / 1px 100% no-repeat,
+    var(--wash);
+  box-shadow: inset 0 0 0 1px var(--ink-muted);
+}
+
+/* 网站标题：没有下面一行，拼音按比例放大一点，保证小字号也看得清。 */
+.cells-title {
+  --hanzi-size: 30px;
+  /* 格子两边有留白，往左移一点，让字和下面的内容对齐 */
+  margin-left: -0.25em;
+}
+
+.cells-title .cell {
+  --pinyin-scale: 0.42;
+  grid-template-rows: 0.55em 1.3em;
+}
+
+.cells-title .cell-char {
+  font-weight: 500;
+  line-height: 1.3;
+}

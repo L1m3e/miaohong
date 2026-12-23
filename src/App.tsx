@@ -1,0 +1,19 @@
+import { HashRouter, Navigate, Route, Routes } from 'react-router'
+import { Layout } from './components/Layout'
+import { pages } from './pages'
+
+export function App() {
+  return (
+    // 服务器只返回静态文件，没有前端路由回退，所以必须用 hash 路由。
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          {pages.map(({ path, Component }) => (
+            <Route key={path} path={path} element={<Component />} />
+          ))}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  )
+}
