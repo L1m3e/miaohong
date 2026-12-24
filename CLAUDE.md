@@ -41,6 +41,7 @@ React、TypeScript、Vite、Tailwind CSS、React Router、Dexie、pinyin-pro、V
 - textarea 跟着当前位置移动，候选框要出现在正在打的字旁边，不能挡住正在输入的字母。
 - textarea 里留一个看不见的占位字符，保证退格总能触发 `input`。
 - 中文练习里打出英文字母时，提示切换输入法，不算错。
+- 事件录制页：运行 `npm run dev`，打开 `/#/dev/recorder`，只在开发时存在。用户用真实输入法录制，结果存进 `src/input/recordings/chrome.json` 和 `safari.json`，当作自动化测试的数据。这些文件是真实记录，不要手动改；要改就重录。
 
 ## 判断和成绩
 

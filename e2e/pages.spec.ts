@@ -28,6 +28,11 @@ test('不认识的地址回到练习页', async ({ page }) => {
   await expect(page).toHaveURL('/#/')
 })
 
+test('事件录制页不在正式版本里', async ({ page }) => {
+  await page.goto('/#/dev/recorder')
+  await expect(page).toHaveURL('/#/')
+})
+
 test('网站标题上方有拼音', async ({ page }) => {
   await page.goto('/')
   const title = page.getByRole('link', { name: '描红，回到练习页' })

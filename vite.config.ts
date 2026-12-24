@@ -2,8 +2,9 @@ import { execFileSync } from 'node:child_process'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vitest/config'
+import { recordingsPlugin } from './scripts/recordingsPlugin.ts'
 
-const git = (...args: string[]) => 
+const git = (...args: string[]) =>
   execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
 
 /** 版本号就是 commit 的短 hash。有没提交的改动时加上 -dirty。 */
@@ -28,9 +29,9 @@ function buildMeta(): Plugin {
 
 export default defineConfig({
   base: '/',
-  plugins: [react(), tailwindcss(), buildMeta()],
+  plugins: [react(), tailwindcss(), buildMeta(), recordingsPlugin()],
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['{src,scripts}/**/*.test.ts'],
     environment: 'node',
   },
 })
