@@ -1,9 +1,8 @@
 import { pinyin } from 'pinyin-pro'
+import { isHanzi } from '../core/content'
 import { plainPinyin } from '../core/pinyin/syllable'
 
 // 这个文件会带上整个字典，只能用 import() 加载，见 useDictionary。
-
-const isHanzi = (char: string) => /^\p{Script=Han}/u.test(char)
 
 /** 给一段文字标上带声调的拼音。会根据前后的字判断多音字，但不一定对。标点是空字符串。 */
 export function annotate(chars: readonly string[]): string[] {

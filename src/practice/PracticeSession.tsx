@@ -1,71 +1,85 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { lineUnits } from '../core/lineUnits'
 import { firstMismatch, usesFullPinyin } from '../core/pinyin/letters'
-import { countMistakes } from '../core/pinyin/mistakes'
 import type { Phonetics } from '../core/pinyin/syllable'
 import { groupAt, groupStart, type PracticeText } from '../core/practiceText'
+import type { Round } from '../core/round'
 import { createSession, isFinished, reduce, type Commit } from '../core/session'
 import type { PinyinMode } from '../store/settings'
 import { InputLayer } from './InputLayer'
+import { Results } from './Results'
 import { StatusBar } from './StatusBar'
 import { TextGroup } from './TextGroup'
 import { useQuietPage } from './useQuietPage'
 import { useTextareaInput } from './useTextareaInput'
 
 interface PracticeSessionProps {
-  text: PracticeText
+  round: Round
   phonetics: Phonetics | null
+  /** 字典加载好了，可以比较读音 */
+  canCompare: boolean
   pinyinMode: PinyinMode
-  /** 上一轮的选字记录。换一轮之后不用重新判断用户是不是在用全拼。 */
-  previousCommits: readonly Commit[]
-  onRestart: (commits: readonly Commit[]) => void
+  recentCommits: readonly Commit[]
+  nextLabel: string
+  onRepeat: (commits: readonly Commit[]) => void
+  onNext: (commits: readonly Commit[]) => void
 }
 
 const imeHints = { chinese: '请切换到中文输入法', english: '请切换到英文输入' }
 
+/** 每一组的文字和换行方式，一轮里不会变 */
+function describeGroups(text: PracticeText) {
+  return text.groupEnds.map((end, group) => {
+    const start = groupStart(text, group)
+    const chars = text.chars.slice(start, end)
+    const wordEnds = text.wordEnds?.filter((wordEnd) => wordEnd > start && wordEnd <= end).map((wordEnd) => wordEnd - start)
+    return {
+      start,
+      chars,
+      units: wordEnds ? wordEnds.map((wordEnd, index) => ({ start: wordEnds[index - 1] ?? 0, end: wordEnd })) : lineUnits(chars),
+      isWords: wordEnds !== undefined,
+      startsParagraph: group > 0 && (text.paragraphStarts?.includes(group) ?? false),
+    }
+  })
+}
+
 export function PracticeSession(props: PracticeSessionProps) {
-  const { text, phonetics, pinyinMode, previousCommits, onRestart } = props
+  const { round, phonetics, canCompare, pinyinMode, recentCommits, nextLabel, onRepeat, onNext } = props
+  const { text, title, byline } = round
   const [session, dispatch] = useReducer(reduce, text, createSession)
   const [focused, setFocused] = useState(true)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
   const { typed, letters, commits } = session
   const finished = isFinished(session)
-  const restart = () => onRestart([...previousCommits, ...commits].slice(-20))
-  const restartRef = useRef(restart)
-  useEffect(() => {
-    restartRef.current = restart
-  })
-  const finishedRef = useRef(false)
-  useEffect(() => {
-    finishedRef.current = finished
-  }, [finished])
+  const allCommits = [...recentCommits, ...commits].slice(-20)
+  const next = () => onNext(allCommits)
 
-  const onEnter = useCallback(() => {
-    if (finishedRef.current) restartRef.current()
-  }, [])
+  // 打完以后按回车开始下一轮。用 ref 保存，这样不用每次输入都重新绑定事件。
+  const enterRef = useRef<(() => void) | null>(null)
+  useEffect(() => {
+    enterRef.current = finished ? next : null
+  })
+  const onEnter = useCallback(() => enterRef.current?.(), [])
   useTextareaInput(textareaRef, dispatch, onEnter)
   useQuietPage(textareaRef, finished)
 
-  const groups = useMemo(
-    () => text.groupEnds.map((end, group) => ({ start: groupStart(text, group), chars: text.chars.slice(groupStart(text, group), end) })),
-    [text],
-  )
+  const groups = useMemo(() => describeGroups(text), [text])
   const groupCommits = useMemo(
-    () =>
-      text.groupEnds.map((end, group) =>
-        commits.filter(({ start, chars }) => start < end && start + chars.length > groupStart(text, group)),
-      ),
-    [text, commits],
+    () => groups.map((group) => commits.filter(({ start, chars }) => start < group.start + group.chars.length && start + chars.length > group.start)),
+    [groups, commits],
   )
   const mismatch =
-    phonetics && letters && usesFullPinyin([...previousCommits, ...commits], phonetics.readingsOf)
+    phonetics && letters && usesFullPinyin(allCommits, phonetics.readingsOf)
       ? firstMismatch(letters, typed.length, phonetics, text.chars)
       : null
-  const mistakes = finished && phonetics ? countMistakes(session, phonetics) : null
   const activeGroup = finished ? -1 : groupAt(text, typed.length)
 
   return (
     <>
+      <div aria-live="polite">
+        {finished && <Results session={session} phonetics={canCompare ? phonetics : null} />}
+      </div>
       {/* 点文字区的任何地方都能继续打字。键盘用户可以直接用 Tab 到达 textarea。 */}
       {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
       <div
@@ -76,15 +90,24 @@ export function PracticeSession(props: PracticeSessionProps) {
           textareaRef.current?.focus({ preventScroll: true })
         }}
       >
+        {title && (
+          <header className={`practice-heading ${text.language === 'zh' ? 'font-hanzi' : 'font-latin'}`}>
+            <h2>{title}</h2>
+            {byline && <p>{byline}</p>}
+          </header>
+        )}
         <p id="practice-text" className="sr-only">
-          {text.chars.join('')}
+          {groups.map(({ chars }) => chars.join('')).join('\n')}
         </p>
         <div aria-hidden="true" className="practice-groups">
-          {groups.map(({ start, chars }, group) => (
+          {groups.map(({ start, chars, units, isWords, startsParagraph }, group) => (
             <TextGroup
               key={start}
               language={text.language}
               chars={chars}
+              units={units}
+              isWords={isWords}
+              startsParagraph={startsParagraph}
               typed={typed.slice(start, start + chars.length)}
               active={group === activeGroup}
               start={start}
@@ -104,7 +127,7 @@ export function PracticeSession(props: PracticeSessionProps) {
         />
         {!focused && !finished && <p className="paused-note">已暂停，点一下这里继续</p>}
       </div>
-      <StatusBar session={session} mistakes={mistakes} onRestart={restart} />
+      <StatusBar session={session} nextLabel={nextLabel} onRepeat={() => onRepeat(allCommits)} onNext={next} />
     </>
   )
 }

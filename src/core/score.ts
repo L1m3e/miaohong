@@ -1,6 +1,6 @@
 import { judge } from './judge'
 import { groupStart, type Language } from './practiceText'
-import type { Session } from './session'
+import type { Commit, Session } from './session'
 
 export interface Score {
   ms: number
@@ -38,4 +38,30 @@ export function charsPerMinute({ ms, correct }: Score): number {
 /** 中文看字/分钟，英文看 WPM（5 个字符算一个词） */
 export function speed(score: Score, language: Language): number {
   return language === 'zh' ? charsPerMinute(score) : charsPerMinute(score) / 5
+}
+
+export interface CommonMistake {
+  expected: string
+  /** 打错了几次，改对了的也算 */
+  count: number
+  /** 打成了什么，不重复 */
+  typed: readonly string[]
+}
+
+/** 最常打错的字，次数多的在前，次数相同时先出现的在前 */
+export function commonMistakes(text: Session['text'], commits: readonly Commit[], limit = 8): CommonMistake[] {
+  const found = new Map<string, { count: number; typed: Set<string> }>()
+  for (const { start, chars } of commits) {
+    chars.forEach((char, offset) => {
+      const expected = text.chars[start + offset]!
+      if (judge(expected, char, false) === 'correct') return
+      const entry = found.get(expected) ?? { count: 0, typed: new Set() }
+      entry.count += 1
+      entry.typed.add(char)
+      found.set(expected, entry)
+    })
+  }
+  return Array.from(found, ([expected, { count, typed }]) => ({ expected, count, typed: [...typed] }))
+    .toSorted((a, b) => b.count - a.count)
+    .slice(0, limit)
 }

@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import { HanziCell, type CellState } from '../components/HanziCell'
 import { judge } from '../core/judge'
-import { lineUnits } from '../core/lineUnits'
+import type { LineUnit } from '../core/lineUnits'
 import { compareReadings } from '../core/pinyin/compare'
 import { spelledAt } from '../core/pinyin/letters'
 import type { Phonetics } from '../core/pinyin/syllable'
@@ -13,6 +13,12 @@ import { TypedInstead } from './TypedInstead'
 interface TextGroupProps {
   language: Language
   chars: readonly string[]
+  /** 换行时不能拆开的小块 */
+  units: readonly LineUnit[]
+  /** units 是一个个词，词和词之间空开 */
+  isWords: boolean
+  /** 前面空一行 */
+  startsParagraph: boolean
   /** 这一组里已经打的字 */
   typed: readonly string[]
   /** 当前位置在这一组里 */
@@ -32,7 +38,7 @@ function stateOf({ chars, typed, active }: TextGroupProps, index: number): CellS
 }
 
 function HanziGroup(props: TextGroupProps) {
-  const { chars, typed, start: groupStart, commits, phonetics, pinyinMode } = props
+  const { chars, units, isWords, startsParagraph, typed, start: groupStart, commits, phonetics, pinyinMode } = props
 
   const cell = (index: number) => {
     const state = stateOf(props, index)
@@ -57,8 +63,8 @@ function HanziGroup(props: TextGroupProps) {
   }
 
   return (
-    <div className="cells">
-      {lineUnits(chars).map(({ start, end }) => (
+    <div className={`cells ${isWords ? 'cells-words' : ''} ${startsParagraph ? 'cells-paragraph' : ''}`}>
+      {units.map(({ start, end }) => (
         <span key={start} className="cell-unit">
           {Array.from({ length: end - start }, (_, offset) => cell(start + offset))}
         </span>

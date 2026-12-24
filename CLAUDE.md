@@ -18,6 +18,7 @@
 | `npm run dev` | 本地开发 |
 | `npm run check` | 依次跑 lint、类型检查、单元测试、build、e2e |
 | `npm run test:e2e` | 对 `dist/` 跑 Playwright，所以要先 build |
+| `npm run content` | 从 `data-src/` 生成 `src/data/` 和多音字核对表。改内容只改 `data-src/`，读音标错时在原文里写成"朝(zhāo)辞" |
 | `scripts/deploy.sh --dry-run` | 走一遍发布流程，但不上传 |
 | `scripts/deploy.sh` | 正式发布 |
 

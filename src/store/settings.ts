@@ -1,32 +1,45 @@
 import { useSyncExternalStore } from 'react'
 
-export const pinyinModes = ['always', 'on-error', 'never'] as const
-export type PinyinMode = (typeof pinyinModes)[number]
+/** 每一项能选的值，第一个是默认值 */
+const choices = {
+  pinyin: ['always', 'on-error', 'never'],
+  language: ['zh', 'en'],
+  zhKind: ['poems', 'sentences', 'words'],
+  enKind: ['sentences', 'words'],
+  level: ['easy', 'medium', 'hard'],
+} as const
 
-export interface Settings {
-  pinyin: PinyinMode
+type Choices = { [Key in keyof typeof choices]: (typeof choices)[Key][number] }
+
+export interface Settings extends Choices {
+  /** 上次练的诗词 */
+  poem: string
 }
 
-const KEY = 'miaohong:settings'
-const defaults: Settings = { pinyin: 'always' }
+export type PinyinMode = Settings['pinyin']
 
-/** 存的内容可能是旧版本的，也可能被改坏了，只取认识的部分。 */
+const KEY = 'miaohong:settings'
+
+/** 存的内容可能是旧版本的，也可能被改坏了，只取认识的部分，其他用默认值。 */
 export function parseSettings(stored: string | null): Settings {
-  let value: unknown
+  let value: Record<string, unknown> = {}
   try {
-    value = JSON.parse(stored ?? '')
+    value = Object(JSON.parse(stored ?? ''))
   } catch {
-    return defaults
+    // 不是 JSON，全部用默认值
   }
-  const { pinyin } = (value ?? {}) as Partial<Settings>
-  return { pinyin: pinyinModes.find((mode) => mode === pinyin) ?? defaults.pinyin }
+  const known = Object.entries(choices).map(([key, options]) => [
+    key,
+    options.find((option) => option === value[key]) ?? options[0],
+  ])
+  return { ...(Object.fromEntries(known) as Choices), poem: typeof value.poem === 'string' ? value.poem : '静夜思' }
 }
 
 function load(): Settings {
   try {
     return parseSettings(localStorage.getItem(KEY))
   } catch {
-    return defaults // 浏览器禁止了存储
+    return parseSettings(null) // 浏览器禁止了存储
   }
 }
 

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { cells, createIme, openPractice as open, status } from './helpers'
+import { cells, createIme, groups, openPractice as open, status } from './helpers'
 
 const letters = (page: Page, state: string) => page.locator(`.latin-line [data-state="${state}"]`)
 
@@ -36,14 +36,15 @@ test.describe('中文，用模拟的输入法', () => {
   })
 
   test('textarea 在当前字的正下方，跟着位置移动，换行后也对', async ({ page }) => {
-    await open(page)
+    await open(page, { zhKind: 'sentences' })
     const ime = await createIme(page)
     const offset = async () => {
       const current = (await page.locator('.cell[data-state="current"] .cell-char').boundingBox())!
       const textarea = (await page.getByRole('textbox').boundingBox())!
       return { left: textarea.x - current.x, top: textarea.y - (current.y + current.height) }
     }
-    for (const text of ['床', '前明月光，', '疑是地上霜。举头望明月，低头思故乡。清晨的风很轻，山上的树林']) {
+    const [first, second] = await groups(page)
+    for (const text of [first!.slice(0, 1), first!.slice(1, 15), first!.slice(15) + second!.slice(0, 15)]) {
       const { left, top } = await offset()
       expect(Math.abs(left)).toBeLessThan(1)
       expect(Math.abs(top)).toBeLessThan(1)
@@ -70,9 +71,9 @@ test.describe('中文，用模拟的输入法', () => {
 
   test('打到后面时，当前行保持在窗口的上半部分', async ({ page }) => {
     await page.setViewportSize({ width: 1000, height: 700 })
-    await open(page)
+    await open(page, { poem: '水调歌头' })
     const ime = await createIme(page)
-    for (const text of ['床前明月光，疑是地上霜。', '举头望明月，低头思故乡。', '清晨的风很轻，山上的树林安静极了。', '他问：“你听见钟声了吗？”我点点头，']) {
+    for (const text of (await groups(page)).slice(0, -1)) {
       await ime.compose('a')
       await ime.commit(text)
       const { y } = (await cells(page, 'current').boundingBox())!
@@ -82,7 +83,7 @@ test.describe('中文，用模拟的输入法', () => {
   })
 
   test('打英文时开着中文输入法，会提示切换', async ({ page }) => {
-    await open(page, '英文')
+    await open(page, { language: 'en' })
     const ime = await createIme(page)
     await ime.compose('t')
     await ime.commit('他')
@@ -93,11 +94,11 @@ test.describe('中文，用模拟的输入法', () => {
 })
 
 for (const { language, item, wrong } of [
-  { language: '中文', item: '.practice-text .cell', wrong: '床钱' },
-  { language: '英文', item: '.latin-line span', wrong: 'The morning trxin was lat' },
+  { language: 'zh', item: '.practice-text .cell', wrong: '床钱' },
+  { language: 'en', item: '.latin-line span', wrong: 'The morning trxin was lat' },
 ] as const) {
   test(`${language}：打字、打错、退格时，每个字的位置都不动`, async ({ page }) => {
-    await open(page, language)
+    await open(page, { language })
     const positions = () =>
       page.locator(item).evaluateAll((items) =>
         items.map((element) => {
@@ -136,8 +137,9 @@ test('打中文时忘了切换输入法：提示切换，不算错', async ({ pa
   await expect(status(page, '用时')).toContainText('0:00')
 })
 
-test('英文：打错、退格、打完一整轮，再按回车重来', async ({ page }) => {
-  await open(page, '英文')
+test('英文：打错、退格、打完一整轮，再按回车开始下一轮', async ({ page }) => {
+  await open(page, { language: 'en' })
+  const [, ...rest] = await groups(page)
   await page.keyboard.type('The mornimg')
   await expect(letters(page, 'wrong')).toHaveText(['n'])
   await page.keyboard.press('Backspace')
@@ -147,16 +149,17 @@ test('英文：打错、退格、打完一整轮，再按回车重来', async ({
   await expect(status(page, '平均')).toContainText('字符/分')
 
   // 句子之间习惯性打一个空格，不算错
-  await page.keyboard.type(' Nobody minded: the water was calm, and the light was soft.')
-  await page.keyboard.type(`"Let's do this again," she said, and we all agreed.`)
+  for (const sentence of rest) await page.keyboard.type(` ${sentence}`)
   await expect(letters(page, 'wrong')).toHaveCount(0)
   await expect(letters(page, 'todo')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: '再来一遍' })).toBeVisible()
+  await expect(page.getByTestId('results')).toBeVisible()
 
   await page.keyboard.press('Enter')
-  await expect(letters(page, 'current')).toHaveText('T')
+  await expect(page.getByTestId('results')).toHaveCount(0)
   await expect(letters(page, 'ok')).toHaveCount(0)
-  await page.keyboard.type('The')
+  const [next] = await groups(page)
+  expect(rest).not.toContain(next)
+  await page.keyboard.type(next!.slice(0, 3))
   await expect(letters(page, 'ok')).toHaveCount(3)
 })
 
@@ -164,14 +167,14 @@ test('英文：打错、退格、打完一整轮，再按回车重来', async ({
 const deleteWordKey = process.platform === 'darwin' ? 'Alt+Backspace' : 'Control+Backspace'
 
 test('用快捷键删一个词', async ({ page }) => {
-  await open(page, '英文')
+  await open(page, { language: 'en' })
   await page.keyboard.type('The morn')
   await page.keyboard.press(deleteWordKey)
   await expect(letters(page, 'ok')).toHaveCount(4)
 })
 
 test('方向键不会让退格失效，粘贴不算打字', async ({ page }) => {
-  await open(page, '英文')
+  await open(page, { language: 'en' })
   await page.keyboard.type('The')
   for (const key of ['ArrowLeft', 'ArrowUp', 'Home']) await page.keyboard.press(key)
   await page.keyboard.press('Backspace')
@@ -188,7 +191,7 @@ test('方向键不会让退格失效，粘贴不算打字', async ({ page }) => 
 })
 
 test('离开输入框就暂停，点文字区继续', async ({ page }) => {
-  await open(page, '英文')
+  await open(page, { language: 'en' })
   await page.keyboard.type('The')
   await page.getByRole('textbox').blur()
   await expect(page.getByText('已暂停，点一下这里继续')).toBeVisible()
@@ -199,7 +202,7 @@ test('离开输入框就暂停，点文字区继续', async ({ page }) => {
 })
 
 test('打字时其他东西淡下去，动一下鼠标就恢复', async ({ page }) => {
-  await open(page, '英文')
+  await open(page, { language: 'en' })
   const root = page.locator('html')
   await page.keyboard.type('The')
   await expect(root).toHaveAttribute('data-typing', '')

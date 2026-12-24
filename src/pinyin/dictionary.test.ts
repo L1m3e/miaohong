@@ -1,17 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { splitChars } from '../core/practiceText'
-import { sampleTexts } from '../practice/texts'
 import { annotate, readingsOf } from './dictionary'
 
 const read = (text: string) => annotate(splitChars(text)).join(' ')
 
 describe('annotate', () => {
-  it('自带的几句中文全部标对，标点留空', () => {
-    expect(annotate(sampleTexts.zh.chars).filter(Boolean).join(' ')).toBe(
-      'chuáng qián míng yuè guāng yí shì dì shàng shuāng jǔ tóu wàng míng yuè dī tóu sī gù xiāng ' +
-        'qīng chén de fēng hěn qīng shān shàng de shù lín ān jìng jí le ' +
-        'tā wèn nǐ tīng jiàn zhōng shēng le ma wǒ diǎn diǎn tóu jì xù wǎng qián zǒu',
-    )
+  it('普通的句子能标对，标点留空', () => {
+    expect(read('银行里的行人很多')).toBe('yín háng lǐ de xíng rén hěn duō')
     expect(read('好，')).toBe('hǎo ')
   })
 

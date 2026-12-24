@@ -1,0 +1,2548 @@
+{
+ "words": {
+  "easy": [
+   [
+    "朋友",
+    "péng you"
+   ],
+   [
+    "老师",
+    "lǎo shī"
+   ],
+   [
+    "学生",
+    "xué sheng"
+   ],
+   [
+    "学校",
+    "xué xiào"
+   ],
+   [
+    "妈妈",
+    "mā ma"
+   ],
+   [
+    "爸爸",
+    "bà ba"
+   ],
+   [
+    "哥哥",
+    "gē ge"
+   ],
+   [
+    "妹妹",
+    "mèi mei"
+   ],
+   [
+    "早上",
+    "zǎo shang"
+   ],
+   [
+    "中午",
+    "zhōng wǔ"
+   ],
+   [
+    "晚上",
+    "wǎn shang"
+   ],
+   [
+    "今天",
+    "jīn tiān"
+   ],
+   [
+    "明天",
+    "míng tiān"
+   ],
+   [
+    "昨天",
+    "zuó tiān"
+   ],
+   [
+    "春天",
+    "chūn tiān"
+   ],
+   [
+    "夏天",
+    "xià tiān"
+   ],
+   [
+    "秋天",
+    "qiū tiān"
+   ],
+   [
+    "冬天",
+    "dōng tiān"
+   ],
+   [
+    "天气",
+    "tiān qì"
+   ],
+   [
+    "下雨",
+    "xià yǔ"
+   ],
+   [
+    "太阳",
+    "tài yáng"
+   ],
+   [
+    "月亮",
+    "yuè liang"
+   ],
+   [
+    "星星",
+    "xīng xing"
+   ],
+   [
+    "河流",
+    "hé liú"
+   ],
+   [
+    "大海",
+    "dà hǎi"
+   ],
+   [
+    "树木",
+    "shù mù"
+   ],
+   [
+    "花草",
+    "huā cǎo"
+   ],
+   [
+    "小鸟",
+    "xiǎo niǎo"
+   ],
+   [
+    "小狗",
+    "xiǎo gǒu"
+   ],
+   [
+    "小猫",
+    "xiǎo māo"
+   ],
+   [
+    "面包",
+    "miàn bāo"
+   ],
+   [
+    "米饭",
+    "mǐ fàn"
+   ],
+   [
+    "水果",
+    "shuǐ guǒ"
+   ],
+   [
+    "苹果",
+    "píng guǒ"
+   ],
+   [
+    "香蕉",
+    "xiāng jiāo"
+   ],
+   [
+    "西瓜",
+    "xī guā"
+   ],
+   [
+    "葡萄",
+    "pú táo"
+   ],
+   [
+    "鸡蛋",
+    "jī dàn"
+   ],
+   [
+    "青菜",
+    "qīng cài"
+   ],
+   [
+    "豆腐",
+    "dòu fu"
+   ],
+   [
+    "茶叶",
+    "chá yè"
+   ],
+   [
+    "咖啡",
+    "kā fēi"
+   ],
+   [
+    "白糖",
+    "bái táng"
+   ],
+   [
+    "杯子",
+    "bēi zi"
+   ],
+   [
+    "筷子",
+    "kuài zi"
+   ],
+   [
+    "桌子",
+    "zhuō zi"
+   ],
+   [
+    "椅子",
+    "yǐ zi"
+   ],
+   [
+    "窗户",
+    "chuāng hu"
+   ],
+   [
+    "房间",
+    "fáng jiān"
+   ],
+   [
+    "厨房",
+    "chú fáng"
+   ],
+   [
+    "客厅",
+    "kè tīng"
+   ],
+   [
+    "门口",
+    "mén kǒu"
+   ],
+   [
+    "楼梯",
+    "lóu tī"
+   ],
+   [
+    "电脑",
+    "diàn nǎo"
+   ],
+   [
+    "手机",
+    "shǒu jī"
+   ],
+   [
+    "电视",
+    "diàn shì"
+   ],
+   [
+    "电话",
+    "diàn huà"
+   ],
+   [
+    "书包",
+    "shū bāo"
+   ],
+   [
+    "铅笔",
+    "qiān bǐ"
+   ],
+   [
+    "本子",
+    "běn zi"
+   ],
+   [
+    "地图",
+    "dì tú"
+   ],
+   [
+    "照片",
+    "zhào piàn"
+   ],
+   [
+    "衣服",
+    "yī fu"
+   ],
+   [
+    "裤子",
+    "kù zi"
+   ],
+   [
+    "鞋子",
+    "xié zi"
+   ],
+   [
+    "帽子",
+    "mào zi"
+   ],
+   [
+    "雨伞",
+    "yǔ sǎn"
+   ],
+   [
+    "眼镜",
+    "yǎn jìng"
+   ],
+   [
+    "手表",
+    "shǒu biǎo"
+   ],
+   [
+    "钱包",
+    "qián bāo"
+   ],
+   [
+    "公园",
+    "gōng yuán"
+   ],
+   [
+    "医院",
+    "yī yuàn"
+   ],
+   [
+    "银行",
+    "yín háng"
+   ],
+   [
+    "商店",
+    "shāng diàn"
+   ],
+   [
+    "超市",
+    "chāo shì"
+   ],
+   [
+    "饭店",
+    "fàn diàn"
+   ],
+   [
+    "车站",
+    "chē zhàn"
+   ],
+   [
+    "机场",
+    "jī chǎng"
+   ],
+   [
+    "马路",
+    "mǎ lù"
+   ],
+   [
+    "城市",
+    "chéng shì"
+   ],
+   [
+    "国家",
+    "guó jiā"
+   ],
+   [
+    "世界",
+    "shì jiè"
+   ],
+   [
+    "汽车",
+    "qì chē"
+   ],
+   [
+    "火车",
+    "huǒ chē"
+   ],
+   [
+    "飞机",
+    "fēi jī"
+   ],
+   [
+    "自行车",
+    "zì xíng chē"
+   ],
+   [
+    "地铁",
+    "dì tiě"
+   ],
+   [
+    "走路",
+    "zǒu lù"
+   ],
+   [
+    "跑步",
+    "pǎo bù"
+   ],
+   [
+    "游泳",
+    "yóu yǒng"
+   ],
+   [
+    "唱歌",
+    "chàng gē"
+   ],
+   [
+    "跳舞",
+    "tiào wǔ"
+   ],
+   [
+    "画画",
+    "huà huà"
+   ],
+   [
+    "读书",
+    "dú shū"
+   ],
+   [
+    "写字",
+    "xiě zì"
+   ],
+   [
+    "说话",
+    "shuō huà"
+   ],
+   [
+    "听见",
+    "tīng jiàn"
+   ],
+   [
+    "看见",
+    "kàn jiàn"
+   ],
+   [
+    "知道",
+    "zhī dào"
+   ],
+   [
+    "喜欢",
+    "xǐ huan"
+   ],
+   [
+    "高兴",
+    "gāo xìng"
+   ],
+   [
+    "快乐",
+    "kuài lè"
+   ],
+   [
+    "生气",
+    "shēng qì"
+   ],
+   [
+    "难过",
+    "nán guò"
+   ],
+   [
+    "害怕",
+    "hài pà"
+   ],
+   [
+    "认真",
+    "rèn zhēn"
+   ],
+   [
+    "安静",
+    "ān jìng"
+   ],
+   [
+    "干净",
+    "gān jìng"
+   ],
+   [
+    "漂亮",
+    "piào liang"
+   ],
+   [
+    "勇敢",
+    "yǒng gǎn"
+   ],
+   [
+    "身体",
+    "shēn tǐ"
+   ],
+   [
+    "头发",
+    "tóu fa"
+   ],
+   [
+    "眼睛",
+    "yǎn jing"
+   ],
+   [
+    "耳朵",
+    "ěr duo"
+   ],
+   [
+    "鼻子",
+    "bí zi"
+   ],
+   [
+    "嘴巴",
+    "zuǐ ba"
+   ],
+   [
+    "牙齿",
+    "yá chǐ"
+   ],
+   [
+    "手指",
+    "shǒu zhǐ"
+   ],
+   [
+    "肚子",
+    "dù zi"
+   ],
+   [
+    "名字",
+    "míng zi"
+   ],
+   [
+    "时间",
+    "shí jiān"
+   ],
+   [
+    "问题",
+    "wèn tí"
+   ],
+   [
+    "回答",
+    "huí dá"
+   ],
+   [
+    "开始",
+    "kāi shǐ"
+   ],
+   [
+    "结束",
+    "jié shù"
+   ],
+   [
+    "休息",
+    "xiū xi"
+   ],
+   [
+    "睡觉",
+    "shuì jiào"
+   ],
+   [
+    "起床",
+    "qǐ chuáng"
+   ],
+   [
+    "洗澡",
+    "xǐ zǎo"
+   ],
+   [
+    "刷牙",
+    "shuā yá"
+   ],
+   [
+    "吃饭",
+    "chī fàn"
+   ],
+   [
+    "喝水",
+    "hē shuǐ"
+   ],
+   [
+    "做饭",
+    "zuò fàn"
+   ],
+   [
+    "打扫",
+    "dǎ sǎo"
+   ],
+   [
+    "帮助",
+    "bāng zhù"
+   ],
+   [
+    "谢谢",
+    "xiè xie"
+   ],
+   [
+    "再见",
+    "zài jiàn"
+   ],
+   [
+    "你好",
+    "nǐ hǎo"
+   ],
+   [
+    "颜色",
+    "yán sè"
+   ],
+   [
+    "红色",
+    "hóng sè"
+   ],
+   [
+    "蓝色",
+    "lán sè"
+   ],
+   [
+    "绿色",
+    "lǜ sè"
+   ],
+   [
+    "黑色",
+    "hēi sè"
+   ],
+   [
+    "白色",
+    "bái sè"
+   ],
+   [
+    "左边",
+    "zuǒ biān"
+   ],
+   [
+    "右边",
+    "yòu biān"
+   ],
+   [
+    "前面",
+    "qián miàn"
+   ],
+   [
+    "后面",
+    "hòu miàn"
+   ],
+   [
+    "里面",
+    "lǐ miàn"
+   ],
+   [
+    "外面",
+    "wài miàn"
+   ],
+   [
+    "上面",
+    "shàng miàn"
+   ],
+   [
+    "下面",
+    "xià miàn"
+   ],
+   [
+    "中间",
+    "zhōng jiān"
+   ],
+   [
+    "旁边",
+    "páng biān"
+   ],
+   [
+    "东西",
+    "dōng xi"
+   ],
+   [
+    "北方",
+    "běi fāng"
+   ],
+   [
+    "生日",
+    "shēng rì"
+   ],
+   [
+    "礼物",
+    "lǐ wù"
+   ],
+   [
+    "节日",
+    "jié rì"
+   ],
+   [
+    "周末",
+    "zhōu mò"
+   ],
+   [
+    "故事",
+    "gù shi"
+   ],
+   [
+    "音乐",
+    "yīn yuè"
+   ],
+   [
+    "电影",
+    "diàn yǐng"
+   ],
+   [
+    "游戏",
+    "yóu xì"
+   ],
+   [
+    "篮球",
+    "lán qiú"
+   ],
+   [
+    "足球",
+    "zú qiú"
+   ],
+   [
+    "比赛",
+    "bǐ sài"
+   ],
+   [
+    "作业",
+    "zuò yè"
+   ],
+   [
+    "考试",
+    "kǎo shì"
+   ],
+   [
+    "同学",
+    "tóng xué"
+   ]
+  ],
+  "medium": [
+   [
+    "心情",
+    "xīn qíng"
+   ],
+   [
+    "信心",
+    "xìn xīn"
+   ],
+   [
+    "新型",
+    "xīn xíng"
+   ],
+   [
+    "清新",
+    "qīng xīn"
+   ],
+   [
+    "亲近",
+    "qīn jìn"
+   ],
+   [
+    "轻信",
+    "qīng xìn"
+   ],
+   [
+    "平民",
+    "píng mín"
+   ],
+   [
+    "贫民",
+    "pín mín"
+   ],
+   [
+    "品牌",
+    "pǐn pái"
+   ],
+   [
+    "拼命",
+    "pīn mìng"
+   ],
+   [
+    "聘请",
+    "pìn qǐng"
+   ],
+   [
+    "频率",
+    "pín lǜ"
+   ],
+   [
+    "宾馆",
+    "bīn guǎn"
+   ],
+   [
+    "冰川",
+    "bīng chuān"
+   ],
+   [
+    "兵器",
+    "bīng qì"
+   ],
+   [
+    "民众",
+    "mín zhòng"
+   ],
+   [
+    "名称",
+    "míng chēng"
+   ],
+   [
+    "明亮",
+    "míng liàng"
+   ],
+   [
+    "敏感",
+    "mǐn gǎn"
+   ],
+   [
+    "灵感",
+    "líng gǎn"
+   ],
+   [
+    "临时",
+    "lín shí"
+   ],
+   [
+    "零食",
+    "líng shí"
+   ],
+   [
+    "邻居",
+    "lín jū"
+   ],
+   [
+    "领导",
+    "lǐng dǎo"
+   ],
+   [
+    "林间",
+    "lín jiān"
+   ],
+   [
+    "金属",
+    "jīn shǔ"
+   ],
+   [
+    "精细",
+    "jīng xì"
+   ],
+   [
+    "近况",
+    "jìn kuàng"
+   ],
+   [
+    "竟然",
+    "jìng rán"
+   ],
+   [
+    "尽量",
+    "jǐn liàng"
+   ],
+   [
+    "禁止",
+    "jìn zhǐ"
+   ],
+   [
+    "镜头",
+    "jìng tóu"
+   ],
+   [
+    "紧张",
+    "jǐn zhāng"
+   ],
+   [
+    "警察",
+    "jǐng chá"
+   ],
+   [
+    "经常",
+    "jīng cháng"
+   ],
+   [
+    "精神",
+    "jīng shén"
+   ],
+   [
+    "进行",
+    "jìn xíng"
+   ],
+   [
+    "静音",
+    "jìng yīn"
+   ],
+   [
+    "引用",
+    "yǐn yòng"
+   ],
+   [
+    "应用",
+    "yìng yòng"
+   ],
+   [
+    "印象",
+    "yìn xiàng"
+   ],
+   [
+    "影响",
+    "yǐng xiǎng"
+   ],
+   [
+    "音响",
+    "yīn xiǎng"
+   ],
+   [
+    "英雄",
+    "yīng xióng"
+   ],
+   [
+    "人民",
+    "rén mín"
+   ],
+   [
+    "人名",
+    "rén míng"
+   ],
+   [
+    "认证",
+    "rèn zhèng"
+   ],
+   [
+    "任性",
+    "rèn xìng"
+   ],
+   [
+    "忍耐",
+    "rěn nài"
+   ],
+   [
+    "深沉",
+    "shēn chén"
+   ],
+   [
+    "声调",
+    "shēng diào"
+   ],
+   [
+    "身影",
+    "shēn yǐng"
+   ],
+   [
+    "生硬",
+    "shēng yìng"
+   ],
+   [
+    "审判",
+    "shěn pàn"
+   ],
+   [
+    "省份",
+    "shěng fèn"
+   ],
+   [
+    "真诚",
+    "zhēn chéng"
+   ],
+   [
+    "征程",
+    "zhēng chéng"
+   ],
+   [
+    "整理",
+    "zhěng lǐ"
+   ],
+   [
+    "诊断",
+    "zhěn duàn"
+   ],
+   [
+    "陈旧",
+    "chén jiù"
+   ],
+   [
+    "成就",
+    "chéng jiù"
+   ],
+   [
+    "沉重",
+    "chén zhòng"
+   ],
+   [
+    "承认",
+    "chéng rèn"
+   ],
+   [
+    "趁早",
+    "chèn zǎo"
+   ],
+   [
+    "分割",
+    "fēn gē"
+   ],
+   [
+    "风格",
+    "fēng gé"
+   ],
+   [
+    "奋斗",
+    "fèn dòu"
+   ],
+   [
+    "丰富",
+    "fēng fù"
+   ],
+   [
+    "粉笔",
+    "fěn bǐ"
+   ],
+   [
+    "讽刺",
+    "fěng cì"
+   ],
+   [
+    "根本",
+    "gēn běn"
+   ],
+   [
+    "更加",
+    "gèng jiā"
+   ],
+   [
+    "痕迹",
+    "hén jì"
+   ],
+   [
+    "横线",
+    "héng xiàn"
+   ],
+   [
+    "衡量",
+    "héng liáng"
+   ],
+   [
+    "门票",
+    "mén piào"
+   ],
+   [
+    "梦想",
+    "mèng xiǎng"
+   ],
+   [
+    "盆地",
+    "pén dì"
+   ],
+   [
+    "碰杯",
+    "pèng bēi"
+   ],
+   [
+    "喷泉",
+    "pēn quán"
+   ],
+   [
+    "蓬勃",
+    "péng bó"
+   ],
+   [
+    "反复",
+    "fǎn fù"
+   ],
+   [
+    "房屋",
+    "fáng wū"
+   ],
+   [
+    "方便",
+    "fāng biàn"
+   ],
+   [
+    "翻译",
+    "fān yì"
+   ],
+   [
+    "安全",
+    "ān quán"
+   ],
+   [
+    "昂贵",
+    "áng guì"
+   ],
+   [
+    "半天",
+    "bàn tiān"
+   ],
+   [
+    "帮忙",
+    "bāng máng"
+   ],
+   [
+    "班级",
+    "bān jí"
+   ],
+   [
+    "榜样",
+    "bǎng yàng"
+   ],
+   [
+    "坦白",
+    "tǎn bái"
+   ],
+   [
+    "弹簧",
+    "tán huáng"
+   ],
+   [
+    "糖果",
+    "táng guǒ"
+   ],
+   [
+    "担心",
+    "dān xīn"
+   ],
+   [
+    "当心",
+    "dāng xīn"
+   ],
+   [
+    "单车",
+    "dān chē"
+   ],
+   [
+    "档案",
+    "dàng àn"
+   ],
+   [
+    "干扰",
+    "gān rǎo"
+   ],
+   [
+    "刚才",
+    "gāng cái"
+   ],
+   [
+    "支持",
+    "zhī chí"
+   ],
+   [
+    "自己",
+    "zì jǐ"
+   ],
+   [
+    "姿势",
+    "zī shì"
+   ],
+   [
+    "知识",
+    "zhī shi"
+   ],
+   [
+    "致辞",
+    "zhì cí"
+   ],
+   [
+    "制造",
+    "zhì zào"
+   ],
+   [
+    "组织",
+    "zǔ zhī"
+   ],
+   [
+    "阻止",
+    "zǔ zhǐ"
+   ],
+   [
+    "主张",
+    "zhǔ zhāng"
+   ],
+   [
+    "资格",
+    "zī gé"
+   ],
+   [
+    "智慧",
+    "zhì huì"
+   ],
+   [
+    "综合",
+    "zōng hé"
+   ],
+   [
+    "终于",
+    "zhōng yú"
+   ],
+   [
+    "增加",
+    "zēng jiā"
+   ],
+   [
+    "真正",
+    "zhēn zhèng"
+   ],
+   [
+    "整齐",
+    "zhěng qí"
+   ],
+   [
+    "赞成",
+    "zàn chéng"
+   ],
+   [
+    "战争",
+    "zhàn zhēng"
+   ],
+   [
+    "早晨",
+    "zǎo chén"
+   ],
+   [
+    "造成",
+    "zào chéng"
+   ],
+   [
+    "测试",
+    "cè shì"
+   ],
+   [
+    "侧重",
+    "cè zhòng"
+   ],
+   [
+    "彻底",
+    "chè dǐ"
+   ],
+   [
+    "策略",
+    "cè lüè"
+   ],
+   [
+    "财产",
+    "cái chǎn"
+   ],
+   [
+    "拆除",
+    "chāi chú"
+   ],
+   [
+    "参加",
+    "cān jiā"
+   ],
+   [
+    "阐述",
+    "chǎn shù"
+   ],
+   [
+    "存在",
+    "cún zài"
+   ],
+   [
+    "聪明",
+    "cōng ming"
+   ],
+   [
+    "充足",
+    "chōng zú"
+   ],
+   [
+    "从此",
+    "cóng cǐ"
+   ],
+   [
+    "措施",
+    "cuò shī"
+   ],
+   [
+    "出色",
+    "chū sè"
+   ],
+   [
+    "初次",
+    "chū cì"
+   ],
+   [
+    "四十",
+    "sì shí"
+   ],
+   [
+    "十四",
+    "shí sì"
+   ],
+   [
+    "事实",
+    "shì shí"
+   ],
+   [
+    "私事",
+    "sī shì"
+   ],
+   [
+    "所以",
+    "suǒ yǐ"
+   ],
+   [
+    "说服",
+    "shuō fú"
+   ],
+   [
+    "松树",
+    "sōng shù"
+   ],
+   [
+    "输送",
+    "shū sòng"
+   ],
+   [
+    "素食",
+    "sù shí"
+   ],
+   [
+    "熟悉",
+    "shú xī"
+   ],
+   [
+    "赛事",
+    "sài shì"
+   ],
+   [
+    "山水",
+    "shān shuǐ"
+   ],
+   [
+    "森林",
+    "sēn lín"
+   ],
+   [
+    "声色",
+    "shēng sè"
+   ],
+   [
+    "随时",
+    "suí shí"
+   ],
+   [
+    "能力",
+    "néng lì"
+   ],
+   [
+    "努力",
+    "nǔ lì"
+   ],
+   [
+    "农历",
+    "nóng lì"
+   ],
+   [
+    "年龄",
+    "nián líng"
+   ],
+   [
+    "冷暖",
+    "lěng nuǎn"
+   ],
+   [
+    "理念",
+    "lǐ niàn"
+   ],
+   [
+    "奶酪",
+    "nǎi lào"
+   ],
+   [
+    "老年",
+    "lǎo nián"
+   ],
+   [
+    "留念",
+    "liú niàn"
+   ],
+   [
+    "脑力",
+    "nǎo lì"
+   ],
+   [
+    "哪里",
+    "nǎ lǐ"
+   ],
+   [
+    "内陆",
+    "nèi lù"
+   ],
+   [
+    "南方",
+    "nán fāng"
+   ],
+   [
+    "兰花",
+    "lán huā"
+   ],
+   [
+    "难民",
+    "nàn mín"
+   ],
+   [
+    "女儿",
+    "nǚ ér"
+   ],
+   [
+    "旅途",
+    "lǚ tú"
+   ],
+   [
+    "浓郁",
+    "nóng yù"
+   ],
+   [
+    "隆重",
+    "lóng zhòng"
+   ],
+   [
+    "鸟类",
+    "niǎo lèi"
+   ],
+   [
+    "了解",
+    "liǎo jiě"
+   ],
+   [
+    "牛奶",
+    "niú nǎi"
+   ]
+  ],
+  "hard": [
+   [
+    "成竹在胸",
+    "chéng zhú zài xiōng"
+   ],
+   [
+    "层出不穷",
+    "céng chū bù qióng"
+   ],
+   [
+    "沉着冷静",
+    "chén zhuó lěng jìng"
+   ],
+   [
+    "春寒料峭",
+    "chūn hán liào qiào"
+   ],
+   [
+    "唇齿相依",
+    "chún chǐ xiāng yī"
+   ],
+   [
+    "寸草春晖",
+    "cùn cǎo chūn huī"
+   ],
+   [
+    "自知之明",
+    "zì zhī zhī míng"
+   ],
+   [
+    "自作主张",
+    "zì zuò zhǔ zhāng"
+   ],
+   [
+    "孜孜不倦",
+    "zī zī bù juàn"
+   ],
+   [
+    "掷地有声",
+    "zhì dì yǒu shēng"
+   ],
+   [
+    "珠光宝气",
+    "zhū guāng bǎo qì"
+   ],
+   [
+    "左右逢源",
+    "zuǒ yòu féng yuán"
+   ],
+   [
+    "正襟危坐",
+    "zhèng jīn wēi zuò"
+   ],
+   [
+    "振振有词",
+    "zhèn zhèn yǒu cí"
+   ],
+   [
+    "蒸蒸日上",
+    "zhēng zhēng rì shàng"
+   ],
+   [
+    "争先恐后",
+    "zhēng xiān kǒng hòu"
+   ],
+   [
+    "斩钉截铁",
+    "zhǎn dīng jié tiě"
+   ],
+   [
+    "崭露头角",
+    "zhǎn lù tóu jiǎo"
+   ],
+   [
+    "知足常乐",
+    "zhī zú cháng lè"
+   ],
+   [
+    "直截了当",
+    "zhí jié liǎo dàng"
+   ],
+   [
+    "实事求是",
+    "shí shì qiú shì"
+   ],
+   [
+    "四面楚歌",
+    "sì miàn chǔ gē"
+   ],
+   [
+    "事在人为",
+    "shì zài rén wéi"
+   ],
+   [
+    "受宠若惊",
+    "shòu chǒng ruò jīng"
+   ],
+   [
+    "师出有名",
+    "shī chū yǒu míng"
+   ],
+   [
+    "十全十美",
+    "shí quán shí měi"
+   ],
+   [
+    "山清水秀",
+    "shān qīng shuǐ xiù"
+   ],
+   [
+    "善始善终",
+    "shàn shǐ shàn zhōng"
+   ],
+   [
+    "三生有幸",
+    "sān shēng yǒu xìng"
+   ],
+   [
+    "森罗万象",
+    "sēn luó wàn xiàng"
+   ],
+   [
+    "深思熟虑",
+    "shēn sī shú lǜ"
+   ],
+   [
+    "身临其境",
+    "shēn lín qí jìng"
+   ],
+   [
+    "声势浩大",
+    "shēng shì hào dà"
+   ],
+   [
+    "生生不息",
+    "shēng shēng bù xī"
+   ],
+   [
+    "盛气凌人",
+    "shèng qì líng rén"
+   ],
+   [
+    "审时度势",
+    "shěn shí duó shì"
+   ],
+   [
+    "水落石出",
+    "shuǐ luò shí chū"
+   ],
+   [
+    "随声附和",
+    "suí shēng fù hè"
+   ],
+   [
+    "肃然起敬",
+    "sù rán qǐ jìng"
+   ],
+   [
+    "耸人听闻",
+    "sǒng rén tīng wén"
+   ],
+   [
+    "参差不齐",
+    "cēn cī bù qí"
+   ],
+   [
+    "惨淡经营",
+    "cǎn dàn jīng yíng"
+   ],
+   [
+    "沧海桑田",
+    "cāng hǎi sāng tián"
+   ],
+   [
+    "藏龙卧虎",
+    "cáng lóng wò hǔ"
+   ],
+   [
+    "才疏学浅",
+    "cái shū xué qiǎn"
+   ],
+   [
+    "彩云追月",
+    "cǎi yún zhuī yuè"
+   ],
+   [
+    "出类拔萃",
+    "chū lèi bá cuì"
+   ],
+   [
+    "触类旁通",
+    "chù lèi páng tōng"
+   ],
+   [
+    "穿针引线",
+    "chuān zhēn yǐn xiàn"
+   ],
+   [
+    "川流不息",
+    "chuān liú bù xī"
+   ],
+   [
+    "乘风破浪",
+    "chéng fēng pò làng"
+   ],
+   [
+    "惩前毖后",
+    "chéng qián bì hòu"
+   ],
+   [
+    "称心如意",
+    "chèn xīn rú yì"
+   ],
+   [
+    "晨钟暮鼓",
+    "chén zhōng mù gǔ"
+   ],
+   [
+    "趁热打铁",
+    "chèn rè dǎ tiě"
+   ],
+   [
+    "心领神会",
+    "xīn lǐng shén huì"
+   ],
+   [
+    "欣欣向荣",
+    "xīn xīn xiàng róng"
+   ],
+   [
+    "惺惺相惜",
+    "xīng xīng xiāng xī"
+   ],
+   [
+    "星罗棋布",
+    "xīng luó qí bù"
+   ],
+   [
+    "行云流水",
+    "xíng yún liú shuǐ"
+   ],
+   [
+    "兴高采烈",
+    "xìng gāo cǎi liè"
+   ],
+   [
+    "金碧辉煌",
+    "jīn bì huī huáng"
+   ],
+   [
+    "津津有味",
+    "jīn jīn yǒu wèi"
+   ],
+   [
+    "惊心动魄",
+    "jīng xīn dòng pò"
+   ],
+   [
+    "精益求精",
+    "jīng yì qiú jīng"
+   ],
+   [
+    "兢兢业业",
+    "jīng jīng yè yè"
+   ],
+   [
+    "井井有条",
+    "jǐng jǐng yǒu tiáo"
+   ],
+   [
+    "锦上添花",
+    "jǐn shàng tiān huā"
+   ],
+   [
+    "尽善尽美",
+    "jìn shàn jìn měi"
+   ],
+   [
+    "近水楼台",
+    "jìn shuǐ lóu tái"
+   ],
+   [
+    "竞争激烈",
+    "jìng zhēng jī liè"
+   ],
+   [
+    "平心静气",
+    "píng xīn jìng qì"
+   ],
+   [
+    "萍水相逢",
+    "píng shuǐ xiāng féng"
+   ],
+   [
+    "贫病交加",
+    "pín bìng jiāo jiā"
+   ],
+   [
+    "品学兼优",
+    "pǐn xué jiān yōu"
+   ],
+   [
+    "冰清玉洁",
+    "bīng qīng yù jié"
+   ],
+   [
+    "彬彬有礼",
+    "bīn bīn yǒu lǐ"
+   ],
+   [
+    "民不聊生",
+    "mín bù liáo shēng"
+   ],
+   [
+    "名列前茅",
+    "míng liè qián máo"
+   ],
+   [
+    "明察秋毫",
+    "míng chá qiū háo"
+   ],
+   [
+    "铭记在心",
+    "míng jì zài xīn"
+   ],
+   [
+    "临危不惧",
+    "lín wēi bù jù"
+   ],
+   [
+    "淋漓尽致",
+    "lín lí jìn zhì"
+   ],
+   [
+    "玲珑剔透",
+    "líng lóng tī tòu"
+   ],
+   [
+    "灵机一动",
+    "líng jī yī dòng"
+   ],
+   [
+    "琳琅满目",
+    "lín láng mǎn mù"
+   ],
+   [
+    "凌云壮志",
+    "líng yún zhuàng zhì"
+   ],
+   [
+    "门庭若市",
+    "mén tíng ruò shì"
+   ],
+   [
+    "梦寐以求",
+    "mèng mèi yǐ qiú"
+   ],
+   [
+    "分秒必争",
+    "fēn miǎo bì zhēng"
+   ],
+   [
+    "纷至沓来",
+    "fēn zhì tà lái"
+   ],
+   [
+    "风平浪静",
+    "fēng píng làng jìng"
+   ],
+   [
+    "奋不顾身",
+    "fèn bù gù shēn"
+   ],
+   [
+    "丰衣足食",
+    "fēng yī zú shí"
+   ],
+   [
+    "根深蒂固",
+    "gēn shēn dì gù"
+   ],
+   [
+    "更上一层楼",
+    "gèng shàng yī céng lóu"
+   ],
+   [
+    "恨铁不成钢",
+    "hèn tiě bù chéng gāng"
+   ],
+   [
+    "横冲直撞",
+    "héng chōng zhí zhuàng"
+   ],
+   [
+    "安居乐业",
+    "ān jū lè yè"
+   ],
+   [
+    "昂首挺胸",
+    "áng shǒu tǐng xiōng"
+   ],
+   [
+    "半途而废",
+    "bàn tú ér fèi"
+   ],
+   [
+    "班门弄斧",
+    "bān mén nòng fǔ"
+   ],
+   [
+    "旁观者清",
+    "páng guān zhě qīng"
+   ],
+   [
+    "盘根错节",
+    "pán gēn cuò jié"
+   ],
+   [
+    "满载而归",
+    "mǎn zài ér guī"
+   ],
+   [
+    "漫不经心",
+    "màn bù jīng xīn"
+   ],
+   [
+    "茫无头绪",
+    "máng wú tóu xù"
+   ],
+   [
+    "翻山越岭",
+    "fān shān yuè lǐng"
+   ],
+   [
+    "繁花似锦",
+    "fán huā sì jǐn"
+   ],
+   [
+    "反败为胜",
+    "fǎn bài wéi shèng"
+   ],
+   [
+    "方兴未艾",
+    "fāng xīng wèi ài"
+   ],
+   [
+    "防患未然",
+    "fáng huàn wèi rán"
+   ],
+   [
+    "难能可贵",
+    "nán néng kě guì"
+   ],
+   [
+    "难以置信",
+    "nán yǐ zhì xìn"
+   ],
+   [
+    "南来北往",
+    "nán lái běi wǎng"
+   ],
+   [
+    "浪子回头",
+    "làng zǐ huí tóu"
+   ],
+   [
+    "狼吞虎咽",
+    "láng tūn hǔ yàn"
+   ],
+   [
+    "朗朗上口",
+    "lǎng lǎng shàng kǒu"
+   ],
+   [
+    "年年有余",
+    "nián nián yǒu yú"
+   ],
+   [
+    "念念不忘",
+    "niàn niàn bù wàng"
+   ],
+   [
+    "连绵不断",
+    "lián mián bù duàn"
+   ],
+   [
+    "恋恋不舍",
+    "liàn liàn bù shě"
+   ],
+   [
+    "两全其美",
+    "liǎng quán qí měi"
+   ],
+   [
+    "量力而行",
+    "liàng lì ér xíng"
+   ],
+   [
+    "粮草先行",
+    "liáng cǎo xiān xíng"
+   ],
+   [
+    "怒发冲冠",
+    "nù fà chōng guān"
+   ],
+   [
+    "炉火纯青",
+    "lú huǒ chún qīng"
+   ],
+   [
+    "路不拾遗",
+    "lù bù shí yí"
+   ],
+   [
+    "浓墨重彩",
+    "nóng mò zhòng cǎi"
+   ],
+   [
+    "龙飞凤舞",
+    "lóng fēi fèng wǔ"
+   ],
+   [
+    "弄巧成拙",
+    "nòng qiǎo chéng zhuō"
+   ],
+   [
+    "落落大方",
+    "luò luò dà fāng"
+   ],
+   [
+    "络绎不绝",
+    "luò yì bù jué"
+   ],
+   [
+    "鸟语花香",
+    "niǎo yǔ huā xiāng"
+   ],
+   [
+    "寥寥无几",
+    "liáo liáo wú jǐ"
+   ],
+   [
+    "牛刀小试",
+    "niú dāo xiǎo shì"
+   ],
+   [
+    "流连忘返",
+    "liú lián wàng fǎn"
+   ],
+   [
+    "鳞次栉比",
+    "lín cì zhì bǐ"
+   ],
+   [
+    "宁静致远",
+    "níng jìng zhì yuǎn"
+   ],
+   [
+    "勤能补拙",
+    "qín néng bǔ zhuō"
+   ],
+   [
+    "轻而易举",
+    "qīng ér yì jǔ"
+   ],
+   [
+    "情不自禁",
+    "qíng bù zì jīn"
+   ],
+   [
+    "青出于蓝",
+    "qīng chū yú lán"
+   ],
+   [
+    "沁人心脾",
+    "qìn rén xīn pí"
+   ],
+   [
+    "倾盆大雨",
+    "qīng pén dà yǔ"
+   ],
+   [
+    "庆功宴",
+    "qìng gōng yàn"
+   ],
+   [
+    "音容笑貌",
+    "yīn róng xiào mào"
+   ],
+   [
+    "应接不暇",
+    "yìng jiē bù xiá"
+   ],
+   [
+    "引人入胜",
+    "yǐn rén rù shèng"
+   ],
+   [
+    "迎刃而解",
+    "yíng rèn ér jiě"
+   ]
+  ]
+ },
+ "sentences": [
+  [
+   "清晨的风很轻，山上的树林安静极了。",
+   "qīng chén de fēng hěn qīng shān shàng de shù lín ān jìng jí le"
+  ],
+  [
+   "他问：“你听见钟声了吗？”我点点头，继续往前走。",
+   "tā wèn nǐ tīng jiàn zhōng shēng le ma wǒ diǎn diǎn tóu jì xù wǎng qián zǒu"
+  ],
+  [
+   "昨天晚上下了一场大雨，今天早上空气特别清新。",
+   "zuó tiān wǎn shang xià le yī chǎng dà yǔ jīn tiān zǎo shang kōng qì tè bié qīng xīn"
+  ],
+  [
+   "桌子上放着一杯茶、一本书和一盏旧台灯。",
+   "zhuō zi shàng fàng zhe yī bēi chá yī běn shū hé yī zhǎn jiù tái dēng"
+  ],
+  [
+   "妈妈说，做事情要认真，不能总想着走捷径。",
+   "mā ma shuō zuò shì qíng yào rèn zhēn bù néng zǒng xiǎng zhe zǒu jié jìng"
+  ],
+  [
+   "火车慢慢开出车站，窗外的城市一点一点变小。",
+   "huǒ chē màn màn kāi chū chē zhàn chuāng wài de chéng shì yī diǎn yī diǎn biàn xiǎo"
+  ],
+  [
+   "你知道吗？这棵树已经在这里站了三百多年。",
+   "nǐ zhī dào ma zhè kē shù yǐ jīng zài zhè lǐ zhàn le sān bǎi duō nián"
+  ],
+  [
+   "我们约好星期六去爬山，如果下雨就改去图书馆。",
+   "wǒ men yuē hǎo xīng qī liù qù pá shān rú guǒ xià yǔ jiù gǎi qù tú shū guǎn"
+  ],
+  [
+   "小时候，我总觉得星星会跟着我一起回家。",
+   "xiǎo shí hou wǒ zǒng jué de xīng xing huì gēn zhe wǒ yī qǐ huí jiā"
+  ],
+  [
+   "冬天的早晨，热气从面馆的窗户里飘出来。",
+   "dōng tiān de zǎo chén rè qì cóng miàn guǎn de chuāng hu lǐ piāo chū lái"
+  ],
+  [
+   "老师轻轻敲了敲黑板，教室里立刻安静了。",
+   "lǎo shī qīng qīng qiāo le qiāo hēi bǎn jiào shì lǐ lì kè ān jìng le"
+  ],
+  [
+   "那只橘色的猫每天中午都会准时出现在门口。",
+   "nà zhī jú sè de māo měi tiān zhōng wǔ dōu huì zhǔn shí chū xiàn zài mén kǒu"
+  ],
+  [
+   "他的声音不大，但是每个字都说得很清楚。",
+   "tā de shēng yīn bù dà dàn shì měi gè zì dōu shuō de hěn qīng chu"
+  ],
+  [
+   "学习一门新的语言，最重要的是坚持，而不是天分。",
+   "xué xí yī mén xīn de yǔ yán zuì zhòng yào de shì jiān chí ér bù shì tiān fèn"
+  ],
+  [
+   "湖面平静得像一面镜子，倒映着远处的青山。",
+   "hú miàn píng jìng de xiàng yī miàn jìng zi dào yìng zhe yuǎn chù de qīng shān"
+  ],
+  [
+   "请把手机调成静音，电影马上就要开始了！",
+   "qǐng bǎ shǒu jī tiáo chéng jìng yīn diàn yǐng mǎ shàng jiù yào kāi shǐ le"
+  ],
+  [
+   "奶奶种的兰花终于开了，整个院子都是香的。",
+   "nǎi nai zhòng de lán huā zhōng yú kāi le zhěng gè yuàn zi dōu shì xiāng de"
+  ],
+  [
+   "我找了半天钥匙，结果发现它就在自己手里。",
+   "wǒ zhǎo le bàn tiān yào shi jié guǒ fā xiàn tā jiù zài zì jǐ shǒu lǐ"
+  ],
+  [
+   "船长站在船头，盯着越来越近的海岸线。",
+   "chuán zhǎng zhàn zài chuán tóu dīng zhe yuè lái yuè jìn de hǎi àn xiàn"
+  ],
+  [
+   "有些事情现在不做，以后可能就没有机会了。",
+   "yǒu xiē shì qíng xiàn zài bù zuò yǐ hòu kě néng jiù méi yǒu jī huì le"
+  ],
+  [
+   "雪停了，路灯下只剩下一行浅浅的脚印。",
+   "xuě tíng le lù dēng xià zhǐ shèng xià yī háng qiǎn qiǎn de jiǎo yìn"
+  ],
+  [
+   "他从书架上抽出一本旧相册，轻轻吹掉上面的灰尘。",
+   "tā cóng shū jià shàng chōu chū yī běn jiù xiàng cè qīng qīng chuī diào shàng miàn de huī chén"
+  ],
+  [
+   "“别着急，”她笑着说，“我们还有很多时间。”",
+   "bié zháo jí tā xiào zhe shuō wǒ men hái yǒu hěn duō shí jiān"
+  ],
+  [
+   "这家小店没有招牌，全靠老顾客口口相传。",
+   "zhè jiā xiǎo diàn méi yǒu zhāo pái quán kào lǎo gù kè kǒu kǒu xiāng chuán"
+  ],
+  [
+   "春天来了，河边的柳树最先知道。",
+   "chūn tiān lái le hé biān de liǔ shù zuì xiān zhī dào"
+  ],
+  [
+   "写作业的时候，他喜欢放一点没有歌词的音乐。",
+   "xiě zuò yè de shí hou tā xǐ huan fàng yī diǎn méi yǒu gē cí de yīn yuè"
+  ],
+  [
+   "飞机穿过云层以后，阳光一下子照了进来。",
+   "fēi jī chuān guò yún céng yǐ hòu yáng guāng yī xià zi zhào le jìn lái"
+  ],
+  [
+   "哥哥在厨房里忙了一个下午，只做成了一道菜。",
+   "gē ge zài chú fáng lǐ máng le yī gè xià wǔ zhǐ zuò chéng le yī dào cài"
+  ],
+  [
+   "如果你迷路了，就沿着这条河一直往南走。",
+   "rú guǒ nǐ mí lù le jiù yán zhe zhè tiáo hé yī zhí wǎng nán zǒu"
+  ],
+  [
+   "风把地图吹走了，我们只好凭记忆寻找方向。",
+   "fēng bǎ dì tú chuī zǒu le wǒ men zhǐ hǎo píng jì yì xún zhǎo fāng xiàng"
+  ],
+  [
+   "夏天的傍晚，邻居们搬着椅子在院子里乘凉。",
+   "xià tiān de bàng wǎn lín jū men bān zhe yǐ zi zài yuàn zi lǐ chéng liáng"
+  ],
+  [
+   "她把每一次失败都记在本子上，也记下了原因。",
+   "tā bǎ měi yī cì shī bài dōu jì zài běn zi shàng yě jì xià le yuán yīn"
+  ],
+  [
+   "这座桥修了整整两年，今天终于正式通车了。",
+   "zhè zuò qiáo xiū le zhěng zhěng liǎng nián jīn tiān zhōng yú zhèng shì tōng chē le"
+  ],
+  [
+   "夜里很冷，帐篷外面传来树枝折断的声音。",
+   "yè lǐ hěn lěng zhàng péng wài miàn chuán lái shù zhī zhé duàn de shēng yīn"
+  ],
+  [
+   "真正的朋友，不会只在你成功的时候出现。",
+   "zhēn zhèng de péng you bù huì zhǐ zài nǐ chéng gōng de shí hou chū xiàn"
+  ],
+  [
+   "菜市场是一座城市醒得最早的地方。",
+   "cài shì chǎng shì yī zuò chéng shì xǐng de zuì zǎo de dì fang"
+  ],
+  [
+   "他数了数，山脚到山顶一共有九百九十九级台阶。",
+   "tā shǔ le shǔ shān jiǎo dào shān dǐng yī gòng yǒu jiǔ bǎi jiǔ shí jiǔ jí tái jiē"
+  ],
+  [
+   "窗台上的薄荷长得太快，每个星期都要剪一次。",
+   "chuāng tái shàng de bò he zhǎng de tài kuài měi gè xīng qī dōu yào jiǎn yī cì"
+  ],
+  [
+   "比赛还没结束，谁都不能提前说自己赢了。",
+   "bǐ sài hái méi jié shù shuí dōu bù néng tí qián shuō zì jǐ yíng le"
+  ],
+  [
+   "我喜欢下雨天，因为可以理直气壮地待在家里。",
+   "wǒ xǐ huan xià yǔ tiān yīn wèi kě yǐ lǐ zhí qì zhuàng de dāi zài jiā lǐ"
+  ],
+  [
+   "这封信在抽屉里躺了十年，信纸已经发黄了。",
+   "zhè fēng xìn zài chōu ti lǐ tǎng le shí nián xìn zhǐ yǐ jīng fā huáng le"
+  ],
+  [
+   "先把问题写清楚，答案往往就在问题里面。",
+   "xiān bǎ wèn tí xiě qīng chu dá àn wǎng wǎng jiù zài wèn tí lǐ miàn"
+  ],
+  [
+   "远处的灯塔一明一暗，像是在跟船只说话。",
+   "yuǎn chù de dēng tǎ yī míng yī àn xiàng shì zài gēn chuán zhī shuō huà"
+  ],
+  [
+   "为什么秋天的天空看起来总是更高、更蓝呢？",
+   "wèi shén me qiū tiān de tiān kōng kàn qǐ lái zǒng shì gèng gāo gèng lán ne"
+  ],
+  [
+   "他沉默了很久，最后只说了一句：“谢谢你。”",
+   "tā chén mò le hěn jiǔ zuì hòu zhǐ shuō le yī jù xiè xie nǐ"
+  ],
+  [
+   "工程师们反复测试，终于找到了那个隐藏的错误。",
+   "gōng chéng shī men fǎn fù cè shì zhōng yú zhǎo dào le nà ge yǐn cáng de cuò wù"
+  ],
+  [
+   "孩子们把纸船放进小溪，追着它们跑了很远。",
+   "hái zi men bǎ zhǐ chuán fàng jìn xiǎo xī zhuī zhe tā men pǎo le hěn yuǎn"
+  ],
+  [
+   "旅行的意义，也许就是学会用新的眼光看旧的风景。",
+   "lǚ xíng de yì yì yě xǔ jiù shì xué huì yòng xīn de yǎn guāng kàn jiù de fēng jǐng"
+  ],
+  [
+   "面包刚出炉的时候最香，再等五分钟就更好吃了。",
+   "miàn bāo gāng chū lú de shí hou zuì xiāng zài děng wǔ fēn zhōng jiù gèng hǎo chī le"
+  ],
+  [
+   "太阳落山以前，我们必须赶到下一个村庄。",
+   "tài yáng luò shān yǐ qián wǒ men bì xū gǎn dào xià yī gè cūn zhuāng"
+  ]
+ ],
+ "poems": [
+  {
+   "title": "静夜思",
+   "dynasty": "唐",
+   "author": "李白",
+   "paragraphs": [
+    [
+     "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+     "chuáng qián míng yuè guāng yí shì dì shàng shuāng jǔ tóu wàng míng yuè dī tóu sī gù xiāng"
+    ]
+   ]
+  },
+  {
+   "title": "春晓",
+   "dynasty": "唐",
+   "author": "孟浩然",
+   "paragraphs": [
+    [
+     "春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。",
+     "chūn mián bù jué xiǎo chù chù wén tí niǎo yè lái fēng yǔ shēng huā luò zhī duō shǎo"
+    ]
+   ]
+  },
+  {
+   "title": "登鹳雀楼",
+   "dynasty": "唐",
+   "author": "王之涣",
+   "paragraphs": [
+    [
+     "白日依山尽，黄河入海流。欲穷千里目，更上一层楼。",
+     "bái rì yī shān jìn huáng hé rù hǎi liú yù qióng qiān lǐ mù gèng shàng yī céng lóu"
+    ]
+   ]
+  },
+  {
+   "title": "相思",
+   "dynasty": "唐",
+   "author": "王维",
+   "paragraphs": [
+    [
+     "红豆生南国，春来发几枝。愿君多采撷，此物最相思。",
+     "hóng dòu shēng nán guó chūn lái fā jǐ zhī yuàn jūn duō cǎi xié cǐ wù zuì xiāng sī"
+    ]
+   ]
+  },
+  {
+   "title": "鹿柴",
+   "dynasty": "唐",
+   "author": "王维",
+   "paragraphs": [
+    [
+     "空山不见人，但闻人语响。返景入深林，复照青苔上。",
+     "kōng shān bù jiàn rén dàn wén rén yǔ xiǎng fǎn jǐng rù shēn lín fù zhào qīng tái shàng"
+    ]
+   ]
+  },
+  {
+   "title": "江雪",
+   "dynasty": "唐",
+   "author": "柳宗元",
+   "paragraphs": [
+    [
+     "千山鸟飞绝，万径人踪灭。孤舟蓑笠翁，独钓寒江雪。",
+     "qiān shān niǎo fēi jué wàn jìng rén zōng miè gū zhōu suō lì wēng dú diào hán jiāng xuě"
+    ]
+   ]
+  },
+  {
+   "title": "悯农",
+   "dynasty": "唐",
+   "author": "李绅",
+   "paragraphs": [
+    [
+     "锄禾日当午，汗滴禾下土。谁知盘中餐，粒粒皆辛苦。",
+     "chú hé rì dāng wǔ hàn dī hé xià tǔ shuí zhī pán zhōng cān lì lì jiē xīn kǔ"
+    ]
+   ]
+  },
+  {
+   "title": "寻隐者不遇",
+   "dynasty": "唐",
+   "author": "贾岛",
+   "paragraphs": [
+    [
+     "松下问童子，言师采药去。只在此山中，云深不知处。",
+     "sōng xià wèn tóng zǐ yán shī cǎi yào qù zhī zài cǐ shān zhōng yún shēn bù zhī chù"
+    ]
+   ]
+  },
+  {
+   "title": "早发白帝城",
+   "dynasty": "唐",
+   "author": "李白",
+   "paragraphs": [
+    [
+     "朝辞白帝彩云间，千里江陵一日还。两岸猿声啼不住，轻舟已过万重山。",
+     "zhāo cí bái dì cǎi yún jiān qiān lǐ jiāng líng yī rì huán liǎng àn yuán shēng tí bù zhù qīng zhōu yǐ guò wàn chóng shān"
+    ]
+   ]
+  },
+  {
+   "title": "望庐山瀑布",
+   "dynasty": "唐",
+   "author": "李白",
+   "paragraphs": [
+    [
+     "日照香炉生紫烟，遥看瀑布挂前川。飞流直下三千尺，疑是银河落九天。",
+     "rì zhào xiāng lú shēng zǐ yān yáo kàn pù bù guà qián chuān fēi liú zhí xià sān qiān chǐ yí shì yín hé luò jiǔ tiān"
+    ]
+   ]
+  },
+  {
+   "title": "黄鹤楼送孟浩然之广陵",
+   "dynasty": "唐",
+   "author": "李白",
+   "paragraphs": [
+    [
+     "故人西辞黄鹤楼，烟花三月下扬州。孤帆远影碧空尽，唯见长江天际流。",
+     "gù rén xī cí huáng hè lóu yān huā sān yuè xià yáng zhōu gū fān yuǎn yǐng bì kōng jìn wéi jiàn cháng jiāng tiān jì liú"
+    ]
+   ]
+  },
+  {
+   "title": "九月九日忆山东兄弟",
+   "dynasty": "唐",
+   "author": "王维",
+   "paragraphs": [
+    [
+     "独在异乡为异客，每逢佳节倍思亲。遥知兄弟登高处，遍插茱萸少一人。",
+     "dú zài yì xiāng wèi yì kè měi féng jiā jié bèi sī qīn yáo zhī xiōng dì dēng gāo chù biàn chā zhū yú shǎo yī rén"
+    ]
+   ]
+  },
+  {
+   "title": "送元二使安西",
+   "dynasty": "唐",
+   "author": "王维",
+   "paragraphs": [
+    [
+     "渭城朝雨浥轻尘，客舍青青柳色新。劝君更尽一杯酒，西出阳关无故人。",
+     "wèi chéng zhāo yǔ yì qīng chén kè shè qīng qīng liǔ sè xīn quàn jūn gèng jìn yī bēi jiǔ xī chū yáng guān wú gù rén"
+    ]
+   ]
+  },
+  {
+   "title": "出塞",
+   "dynasty": "唐",
+   "author": "王昌龄",
+   "paragraphs": [
+    [
+     "秦时明月汉时关，万里长征人未还。但使龙城飞将在，不教胡马度阴山。",
+     "qín shí míng yuè hàn shí guān wàn lǐ cháng zhēng rén wèi huán dàn shǐ lóng chéng fēi jiàng zài bù jiào hú mǎ dù yīn shān"
+    ]
+   ]
+  },
+  {
+   "title": "枫桥夜泊",
+   "dynasty": "唐",
+   "author": "张继",
+   "paragraphs": [
+    [
+     "月落乌啼霜满天，江枫渔火对愁眠。姑苏城外寒山寺，夜半钟声到客船。",
+     "yuè luò wū tí shuāng mǎn tiān jiāng fēng yú huǒ duì chóu mián gū sū chéng wài hán shān sì yè bàn zhōng shēng dào kè chuán"
+    ]
+   ]
+  },
+  {
+   "title": "绝句",
+   "dynasty": "唐",
+   "author": "杜甫",
+   "paragraphs": [
+    [
+     "两个黄鹂鸣翠柳，一行白鹭上青天。窗含西岭千秋雪，门泊东吴万里船。",
+     "liǎng gè huáng lí míng cuì liǔ yī háng bái lù shàng qīng tiān chuāng hán xī lǐng qiān qiū xuě mén bó dōng wú wàn lǐ chuán"
+    ]
+   ]
+  },
+  {
+   "title": "山行",
+   "dynasty": "唐",
+   "author": "杜牧",
+   "paragraphs": [
+    [
+     "远上寒山石径斜，白云生处有人家。停车坐爱枫林晚，霜叶红于二月花。",
+     "yuǎn shàng hán shān shí jìng xié bái yún shēng chù yǒu rén jiā tíng chē zuò ài fēng lín wǎn shuāng yè hóng yú èr yuè huā"
+    ]
+   ]
+  },
+  {
+   "title": "清明",
+   "dynasty": "唐",
+   "author": "杜牧",
+   "paragraphs": [
+    [
+     "清明时节雨纷纷，路上行人欲断魂。借问酒家何处有？牧童遥指杏花村。",
+     "qīng míng shí jié yǔ fēn fēn lù shàng xíng rén yù duàn hún jiè wèn jiǔ jiā hé chù yǒu mù tóng yáo zhǐ xìng huā cūn"
+    ]
+   ]
+  },
+  {
+   "title": "春望",
+   "dynasty": "唐",
+   "author": "杜甫",
+   "paragraphs": [
+    [
+     "国破山河在，城春草木深。感时花溅泪，恨别鸟惊心。烽火连三月，家书抵万金。白头搔更短，浑欲不胜簪。",
+     "guó pò shān hé zài chéng chūn cǎo mù shēn gǎn shí huā jiàn lèi hèn bié niǎo jīng xīn fēng huǒ lián sān yuè jiā shū dǐ wàn jīn bái tóu sāo gèng duǎn hún yù bù shèng zān"
+    ]
+   ]
+  },
+  {
+   "title": "登高",
+   "dynasty": "唐",
+   "author": "杜甫",
+   "paragraphs": [
+    [
+     "风急天高猿啸哀，渚清沙白鸟飞回。无边落木萧萧下，不尽长江滚滚来。万里悲秋常作客，百年多病独登台。艰难苦恨繁霜鬓，潦倒新停浊酒杯。",
+     "fēng jí tiān gāo yuán xiào āi zhǔ qīng shā bái niǎo fēi huí wú biān luò mù xiāo xiāo xià bù jìn cháng jiāng gǔn gǔn lái wàn lǐ bēi qiū cháng zuò kè bǎi nián duō bìng dú dēng tái jiān nán kǔ hèn fán shuāng bìn liáo dǎo xīn tíng zhuó jiǔ bēi"
+    ]
+   ]
+  },
+  {
+   "title": "水调歌头",
+   "dynasty": "宋",
+   "author": "苏轼",
+   "paragraphs": [
+    [
+     "明月几时有？把酒问青天。不知天上宫阙，今夕是何年。我欲乘风归去，又恐琼楼玉宇，高处不胜寒。起舞弄清影，何似在人间。",
+     "míng yuè jǐ shí yǒu bǎ jiǔ wèn qīng tiān bù zhī tiān shàng gōng què jīn xī shì hé nián wǒ yù chéng fēng guī qù yòu kǒng qióng lóu yù yǔ gāo chù bù shèng hán qǐ wǔ nòng qīng yǐng hé sì zài rén jiān"
+    ],
+    [
+     "转朱阁，低绮户，照无眠。不应有恨，何事长向别时圆？人有悲欢离合，月有阴晴圆缺，此事古难全。但愿人长久，千里共婵娟。",
+     "zhuǎn zhū gé dī qǐ hù zhào wú mián bù yīng yǒu hèn hé shì cháng xiàng bié shí yuán rén yǒu bēi huān lí hé yuè yǒu yīn qíng yuán quē cǐ shì gǔ nán quán dàn yuàn rén cháng jiǔ qiān lǐ gòng chán juān"
+    ]
+   ]
+  },
+  {
+   "title": "念奴娇·赤壁怀古",
+   "dynasty": "宋",
+   "author": "苏轼",
+   "paragraphs": [
+    [
+     "大江东去，浪淘尽，千古风流人物。故垒西边，人道是，三国周郎赤壁。乱石穿空，惊涛拍岸，卷起千堆雪。江山如画，一时多少豪杰。",
+     "dà jiāng dōng qù làng táo jìn qiān gǔ fēng liú rén wù gù lěi xī biān rén dào shì sān guó zhōu láng chì bì luàn shí chuān kōng jīng tāo pāi àn juǎn qǐ qiān duī xuě jiāng shān rú huà yī shí duō shǎo háo jié"
+    ],
+    [
+     "遥想公瑾当年，小乔初嫁了，雄姿英发。羽扇纶巾，谈笑间，樯橹灰飞烟灭。故国神游，多情应笑我，早生华发。人生如梦，一尊还酹江月。",
+     "yáo xiǎng gōng jǐn dāng nián xiǎo qiáo chū jià le xióng zī yīng fā yǔ shàn guān jīn tán xiào jiān qiáng lǔ huī fēi yān miè gù guó shén yóu duō qíng yīng xiào wǒ zǎo shēng huá fà rén shēng rú mèng yī zūn huán lèi jiāng yuè"
+    ]
+   ]
+  },
+  {
+   "title": "定风波",
+   "dynasty": "宋",
+   "author": "苏轼",
+   "paragraphs": [
+    [
+     "莫听穿林打叶声，何妨吟啸且徐行。竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。",
+     "mò tīng chuān lín dǎ yè shēng hé fáng yín xiào qiě xú xíng zhú zhàng máng xié qīng shèng mǎ shuí pà yī suō yān yǔ rèn píng shēng"
+    ],
+    [
+     "料峭春风吹酒醒，微冷，山头斜照却相迎。回首向来萧瑟处，归去，也无风雨也无晴。",
+     "liào qiào chūn fēng chuī jiǔ xǐng wēi lěng shān tóu xié zhào què xiāng yíng huí shǒu xiàng lái xiāo sè chù guī qù yě wú fēng yǔ yě wú qíng"
+    ]
+   ]
+  },
+  {
+   "title": "如梦令",
+   "dynasty": "宋",
+   "author": "李清照",
+   "paragraphs": [
+    [
+     "昨夜雨疏风骤，浓睡不消残酒。试问卷帘人，却道海棠依旧。知否，知否？应是绿肥红瘦。",
+     "zuó yè yǔ shū fēng zhòu nóng shuì bù xiāo cán jiǔ shì wèn juàn lián rén què dào hǎi táng yī jiù zhī fǒu zhī fǒu yīng shì lǜ féi hóng shòu"
+    ]
+   ]
+  },
+  {
+   "title": "一剪梅",
+   "dynasty": "宋",
+   "author": "李清照",
+   "paragraphs": [
+    [
+     "红藕香残玉簟秋。轻解罗裳，独上兰舟。云中谁寄锦书来？雁字回时，月满西楼。",
+     "hóng ǒu xiāng cán yù diàn qiū qīng jiě luó cháng dú shàng lán zhōu yún zhōng shuí jì jǐn shū lái yàn zì huí shí yuè mǎn xī lóu"
+    ],
+    [
+     "花自飘零水自流。一种相思，两处闲愁。此情无计可消除，才下眉头，却上心头。",
+     "huā zì piāo líng shuǐ zì liú yī zhǒng xiāng sī liǎng chù xián chóu cǐ qíng wú jì kě xiāo chú cái xià méi tóu què shàng xīn tóu"
+    ]
+   ]
+  },
+  {
+   "title": "青玉案·元夕",
+   "dynasty": "宋",
+   "author": "辛弃疾",
+   "paragraphs": [
+    [
+     "东风夜放花千树，更吹落、星如雨。宝马雕车香满路。凤箫声动，玉壶光转，一夜鱼龙舞。",
+     "dōng fēng yè fàng huā qiān shù gèng chuī luò xīng rú yǔ bǎo mǎ diāo chē xiāng mǎn lù fèng xiāo shēng dòng yù hú guāng zhuǎn yī yè yú lóng wǔ"
+    ],
+    [
+     "蛾儿雪柳黄金缕，笑语盈盈暗香去。众里寻他千百度，蓦然回首，那人却在，灯火阑珊处。",
+     "é ér xuě liǔ huáng jīn lǚ xiào yǔ yíng yíng àn xiāng qù zhòng lǐ xún tā qiān bǎi dù mò rán huí shǒu nà rén què zài dēng huǒ lán shān chù"
+    ]
+   ]
+  },
+  {
+   "title": "西江月·夜行黄沙道中",
+   "dynasty": "宋",
+   "author": "辛弃疾",
+   "paragraphs": [
+    [
+     "明月别枝惊鹊，清风半夜鸣蝉。稻花香里说丰年，听取蛙声一片。",
+     "míng yuè bié zhī jīng què qīng fēng bàn yè míng chán dào huā xiāng lǐ shuō fēng nián tīng qǔ wā shēng yī piàn"
+    ],
+    [
+     "七八个星天外，两三点雨山前。旧时茅店社林边，路转溪桥忽见。",
+     "qī bā gè xīng tiān wài liǎng sān diǎn yǔ shān qián jiù shí máo diàn shè lín biān lù zhuǎn xī qiáo hū xiàn"
+    ]
+   ]
+  },
+  {
+   "title": "清平乐·村居",
+   "dynasty": "宋",
+   "author": "辛弃疾",
+   "paragraphs": [
+    [
+     "茅檐低小，溪上青青草。醉里吴音相媚好，白发谁家翁媪？",
+     "máo yán dī xiǎo xī shàng qīng qīng cǎo zuì lǐ wú yīn xiāng mèi hǎo bái fà shuí jiā wēng ǎo"
+    ],
+    [
+     "大儿锄豆溪东，中儿正织鸡笼。最喜小儿亡赖，溪头卧剥莲蓬。",
+     "dà ér chú dòu xī dōng zhōng ér zhèng zhī jī lóng zuì xǐ xiǎo ér wú lài xī tóu wò bāo lián péng"
+    ]
+   ]
+  },
+  {
+   "title": "浣溪沙",
+   "dynasty": "宋",
+   "author": "晏殊",
+   "paragraphs": [
+    [
+     "一曲新词酒一杯，去年天气旧亭台。夕阳西下几时回？",
+     "yī qǔ xīn cí jiǔ yī bēi qù nián tiān qì jiù tíng tái xī yáng xī xià jǐ shí huí"
+    ],
+    [
+     "无可奈何花落去，似曾相识燕归来。小园香径独徘徊。",
+     "wú kě nài hé huā luò qù sì céng xiāng shí yàn guī lái xiǎo yuán xiāng jìng dú pái huái"
+    ]
+   ]
+  },
+  {
+   "title": "卜算子·咏梅",
+   "dynasty": "宋",
+   "author": "陆游",
+   "paragraphs": [
+    [
+     "驿外断桥边，寂寞开无主。已是黄昏独自愁，更著风和雨。",
+     "yì wài duàn qiáo biān jì mò kāi wú zhǔ yǐ shì huáng hūn dú zì chóu gèng zhuó fēng hé yǔ"
+    ],
+    [
+     "无意苦争春，一任群芳妒。零落成泥碾作尘，只有香如故。",
+     "wú yì kǔ zhēng chūn yī rèn qún fāng dù líng luò chéng ní niǎn zuò chén zhǐ yǒu xiāng rú gù"
+    ]
+   ]
+  }
+ ]
+}

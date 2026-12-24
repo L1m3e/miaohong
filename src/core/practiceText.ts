@@ -6,6 +6,10 @@ export interface PracticeText {
   chars: readonly string[]
   /** 每一组在 chars 里的结束位置（不包含） */
   groupEnds: readonly number[]
+  /** 每个词的结束位置（不包含）。只有中文词汇有：词和词之间空开，换行时不拆开。 */
+  wordEnds?: readonly number[]
+  /** 从第几组开始是新的一段，例如词的下阕 */
+  paragraphStarts?: readonly number[]
 }
 
 const segmenter = new Intl.Segmenter('zh', { granularity: 'grapheme' })
@@ -23,6 +27,14 @@ export function createText(language: Language, groups: readonly string[]): Pract
     groupEnds.push(chars.length)
   }
   return { language, chars, groupEnds }
+}
+
+/** 每组是一串词。中文的词直接相连，英文的词用空格隔开。 */
+export function createWordText(language: Language, groups: readonly (readonly string[])[]): PracticeText {
+  const text = createText(language, groups.map((words) => words.join(language === 'zh' ? '' : ' ')))
+  if (language === 'en') return text
+  let end = 0
+  return { ...text, wordEnds: groups.flat().map((word) => (end += splitChars(word).length)) }
 }
 
 export function groupStart({ groupEnds }: PracticeText, group: number): number {

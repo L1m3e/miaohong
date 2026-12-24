@@ -81,25 +81,26 @@ test('打完一轮，显示每一类错误有几次', async ({ page }) => {
   await page.keyboard.insertText('窗强')
   await page.keyboard.press('Backspace')
   await page.keyboard.insertText('前明月光，')
-  await expect(page.getByTestId('mistakes')).toHaveCount(0)
-  await page.keyboard.insertText('疑是地桑霜。举头望明月，低头思故乡。')
-  await page.keyboard.insertText('清晨的风很轻，山上的树林安静极了。他问：“你听见钟声了吗？”我点点头，继续往前走！')
-  await expect(page.getByTestId('mistakes')).toHaveText('错误前后鼻音 1，平翘舌 1，同音字 1，其他 1')
+  await expect(page.getByTestId('mistake-types')).toHaveCount(0)
+  await page.keyboard.insertText('疑是地桑霜。举头望明月，低头思故乡！')
+  await expect(page.getByTestId('mistake-types').locator('li')).toHaveText(['前后鼻音 1', '平翘舌 1', '同音字选错 1', '其他 1'])
 })
 
-test('拼音字典下载失败时，照样可以练习', async ({ page }) => {
+test('拼音字典下载失败时，照样显示拼音，只是不比较读音', async ({ page }) => {
   await page.route(/dictionary-.*\.js/, (route) => route.abort())
   await openPractice(page)
   await page.keyboard.insertText('床强')
   await expect(below(page)).toHaveText('强')
-  await expect(pinyin(page)).toHaveText(['', '', '', '', '', ''])
+  await expect(pinyin(page)).toHaveText(['chuáng', 'qián', 'míng', 'yuè', 'guāng', ''])
+  await page.keyboard.insertText('明月光，疑是地上霜。举头望明月，低头思故乡。')
+  await expect(page.getByTestId('common-mistakes')).toContainText('前 1 次，打成 强')
+  await expect(page.getByTestId('mistake-types')).toHaveCount(0)
 })
 
 test('多音字按实际打的读音判断', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', '只有 Chromium 能模拟输入法')
-  await openPractice(page)
+  await openPractice(page, { poem: '清明' })
   const ime = await createIme(page)
-  await page.keyboard.insertText('床前明月光，疑是地上霜。举头望明月，低头思故乡。')
   await expect(cells(page, 'current')).toHaveText('清')
 
   await ime.compose('qin')
