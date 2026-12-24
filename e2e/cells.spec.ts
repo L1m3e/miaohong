@@ -2,18 +2,17 @@ import { expect, test, type Page } from '@playwright/test'
 
 async function openPractice(page: Page) {
   await page.goto('/')
-  const line = page.getByTestId('practice-line')
-  await expect(line).toHaveAttribute('data-ready', 'true')
-  return line
+  await expect(page.getByTestId('practice')).toHaveAttribute('data-ready', 'true')
+  return page.locator('.practice-text .cells').first()
 }
 
 test('显示之前，这一行要用的字体已经加载好', async ({ page }) => {
   await openPractice(page)
   const loaded = await page.evaluate(() => ({
     hanzi: document.fonts.check("40px 'Noto Serif SC Variable'", '床前明月光，'),
-    pinyin: document.fonts.check("16px 'Source Serif 4 Variable'", 'chuáng qián míng yuè guāng'),
+    letters: document.fonts.check("16px 'Source Serif 4 Variable'", 'chuang qian ming yue guang'),
   }))
-  expect(loaded).toEqual({ hanzi: true, pinyin: true })
+  expect(loaded).toEqual({ hanzi: true, letters: true })
 })
 
 for (const width of [1280, 360]) {

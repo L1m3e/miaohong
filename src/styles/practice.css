@@ -1,0 +1,153 @@
+.practice-text {
+  position: relative;
+  /* 最后几行也能滚动到窗口上半部分，给候选框留出位置 */
+  padding-block: 2.5rem 30vh;
+  cursor: text;
+}
+
+.practice-groups .cells {
+  /* 格子两边有留白，往左移一点，让字和标题对齐 */
+  margin-left: -0.25em;
+}
+
+.practice-groups {
+  transition: opacity 200ms;
+}
+
+.is-paused .practice-groups {
+  opacity: 0.35;
+}
+
+.paused-note {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  font-size: 15px;
+}
+
+/* 英文：每句一段，句子太长时在空格处换行。break-spaces 让行尾的空格也占位置，当前位置才看得见。 */
+.latin-line {
+  margin-bottom: 0.5em;
+  font-family: var(--font-latin);
+  font-size: clamp(24px, 3.4vw, 34px);
+  line-height: 1.9;
+  white-space: break-spaces;
+  /* 连字会把两个字母画成一笔，打到一半时字形会变 */
+  font-variant-ligatures: none;
+}
+
+.latin-line [data-state='todo'] {
+  color: var(--ink-template);
+}
+
+.latin-line [data-state='current'] {
+  color: var(--ink-template);
+  background: var(--wash);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.latin-line [data-state='wrong'] {
+  color: var(--cinnabar);
+  text-decoration: underline wavy 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+/* 该打空格时打错了：空格上没有字，用一个色块表示 */
+.latin-line [data-state='wrong'][data-space] {
+  background: color-mix(in srgb, var(--cinnabar) 22%, transparent);
+}
+
+/* 跟着当前位置移动的输入层，位置由 InputLayer 计算 */
+.input-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  font-family: 'Source Serif 4 Variable', 'Songti SC', 'SimSun', serif;
+  font-size: calc(var(--hanzi-size) * 0.38);
+  pointer-events: none;
+}
+
+/* 真正接收输入的 textarea。看不见，但位置和大小是真实的，候选框靠它定位。 */
+.input-layer textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  line-height: 1.6;
+  white-space: pre;
+  opacity: 0;
+  resize: none;
+}
+
+.input-letters,
+.input-hint {
+  position: relative;
+  background: var(--paper);
+  white-space: pre;
+}
+
+.input-letters {
+  border-bottom: 1px solid var(--ink);
+}
+
+.input-hint:not(:empty) {
+  padding-inline: 0.5em;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--cinnabar);
+}
+
+/* 英文没有专门的字母行，提示放在当前字的下面 */
+.input-layer[data-language='en'] .input-hint {
+  top: 100%;
+}
+
+/* 一直贴在窗口底部，成绩更新时不用移动视线太远，也不会推动文字 */
+.status-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2.5rem;
+  align-items: baseline;
+  margin-top: auto;
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-bar strong {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.status-label {
+  margin-right: 0.5em;
+  color: var(--ink-muted);
+}
+
+/* 打字时，除了文字以外都淡下去 */
+.site-header,
+.site-footer,
+.practice-options,
+.status-bar > * {
+  transition: opacity 400ms;
+}
+
+[data-typing] :is(.site-header, .site-footer, .practice-options) {
+  opacity: 0.25;
+}
+
+[data-typing] .status-bar > * {
+  opacity: 0.7;
+}

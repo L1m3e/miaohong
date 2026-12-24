@@ -39,8 +39,9 @@ React、TypeScript、Vite、Tailwind CSS、React Router、Dexie、pinyin-pro、V
 - 选字完成之前，字母不参与对错判断，只显示在当前位置下方。
 - 一次选字可能出来好几个字，要逐字判断。多出来的字算进下一组，不能丢。一次选字跨两组时，用时按字数分给两组。
 - textarea 跟着当前位置移动，候选框要出现在正在打的字旁边，不能挡住正在输入的字母。
-- textarea 里留一个看不见的占位字符，保证退格总能触发 `input`。
-- 中文练习里打出英文字母时，提示切换输入法，不算错。
+- textarea 里留一个看不见的占位字符，保证退格总能触发 `input`。删掉后要立刻补回，打出文字后则要等事件结束再清空。
+- 是不是在拼写，用 `compositionstart` 和 `compositionend` 自己记录，不用 `event.isComposing`。
+- 该打中文时出现英文字母或英文标点（反过来也一样），提示切换输入法，不算错。选字后多按的数字键、空格直接忽略。
 - 事件录制页：运行 `npm run dev`，打开 `/#/dev/recorder`，只在开发时存在。用户用真实输入法录制，结果存进 `src/input/recordings/chrome.json` 和 `safari.json`，当作自动化测试的数据。这些文件是真实记录，不要手动改；要改就重录。
 
 ## 判断和成绩

@@ -52,6 +52,31 @@
   box-shadow: inset 0 0 0 1px var(--ink-muted);
 }
 
+/* 打错：波浪线加朱色，下方是打成的字 */
+.cell[data-state='wrong'] .cell-char {
+  color: var(--cinnabar);
+  text-decoration: underline wavy 1.5px;
+  text-underline-offset: 0.14em;
+}
+
+/* 高度固定（0.42 × 1.476 = 0.62em），出现内容时不会把下面一行推开 */
+.cell-below {
+  /* 空的时候也要占满一格，输入层靠它的左边定位 */
+  width: 100%;
+  height: 1.476em;
+  text-align: center;
+  /* 打错的字不一定在预先加载的字体里，用系统字体，避免打字时去下载 */
+  font-family: var(--font-ui);
+  font-size: 0.42em;
+  line-height: 1.476;
+  color: var(--cinnabar);
+}
+
+/* 标点和它前后的字放在一起，换行时不拆开 */
+.cell-unit {
+  display: flex;
+}
+
 /* 网站标题：没有下面一行，拼音按比例放大一点，保证小字号也看得清。 */
 .cells-title {
   --hanzi-size: 30px;
@@ -62,6 +87,10 @@
 .cells-title .cell {
   --pinyin-scale: 0.42;
   grid-template-rows: 0.55em 1.3em;
+}
+
+.cells-title .cell-below {
+  display: none;
 }
 
 .cells-title .cell-char {

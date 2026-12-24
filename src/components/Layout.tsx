@@ -15,7 +15,7 @@ export function Layout() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-5 sm:px-10">
-      <header className="flex items-end justify-between border-b border-rule pt-5 pb-4">
+      <header className="site-header flex items-end justify-between border-b border-rule pt-5 pb-4">
         <SiteTitle />
         <nav aria-label="主导航">
           <ul className="flex gap-4 text-[15px] sm:gap-8">
@@ -43,7 +43,7 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <footer className="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-rule py-5 text-[13px] text-muted">
+      <footer className="site-footer flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-rule py-5 text-[13px] text-muted">
         <p>成绩和文本只保存在你自己的浏览器里。</p>
         {build && <p className="tabular-nums">版本 {build}</p>}
       </footer>
