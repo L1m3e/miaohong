@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { annotateText } from '../core/ownText'
 import type { Phonetics } from '../core/pinyin/syllable'
 import type { Round } from '../core/round'
 import type { Commit } from '../core/session'
@@ -14,7 +15,8 @@ interface RoundsProps {
   draw: (previous: readonly string[]) => Round
   /** 下一轮的内容由选项决定时，在这里改选项。没有就直接再抽一轮。 */
   onNext?: () => void
-  nextLabel: string
+  /** null 表示没有别的内容可以换，只能再打一遍 */
+  nextLabel: string | null
   pinyinMode: PinyinMode
 }
 
@@ -40,11 +42,12 @@ export function Rounds({ selection, draw, onNext, nextLabel, pinyinMode }: Round
   const fontsReady = usePracticeFonts(round)
   const { settled, dictionary } = useDictionary(zh)
   const ready = fontsReady && settled
-  const phonetics = useMemo<Phonetics | null>(
-    // 没有字典时仍然可以显示拼音，只是不能比较读音
-    () => (zh ? { pinyin: round.pinyin, readingsOf: dictionary?.readingsOf ?? noReadings } : null),
-    [zh, round, dictionary],
-  )
+  const phonetics = useMemo<Phonetics | null>(() => {
+    if (!zh) return null
+    // 没有字典时，自带的内容仍然可以显示拼音，只是不能比较读音。自己的文本只有手动改过的拼音。
+    const pinyin = round.pinyin ?? annotateText(round.text, dictionary?.annotate ?? noReadings, round.readings ?? {})
+    return { pinyin, readingsOf: dictionary?.readingsOf ?? noReadings }
+  }, [zh, round, dictionary])
 
   const start = (next: Round) => setCurrent({ id: id + 1, selection, round: next })
 

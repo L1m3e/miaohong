@@ -1,0 +1,113 @@
+.history-number {
+  font-family: var(--font-latin);
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+.speed-chart {
+  position: relative;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  /* 在触摸屏上，手指左右划是看图，上下划还是滚动页面 */
+  touch-action: pan-y;
+}
+
+.speed-chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.speed-chart text {
+  fill: var(--ink-muted);
+}
+
+.speed-chart .chart-end {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chart-grid {
+  stroke: var(--rule);
+}
+
+.chart-crosshair {
+  stroke: var(--ink-muted);
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-dot {
+  fill: color-mix(in srgb, var(--ink-template) 60%, var(--paper));
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+
+.chart-dot[data-active] {
+  fill: var(--ink);
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 16em;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.chart-tooltip strong {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.speed-chart:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.history-table {
+  width: 100%;
+  margin-top: 2.5rem;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-table th {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.history-table th,
+.history-table td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.history-table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+/* 速度、正确率、用时 */
+.history-table :is(th, td):nth-child(n + 3) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .history-table :is(th, td):nth-child(5) {
+    display: none;
+  }
+}

@@ -1,5 +1,8 @@
 import { pinyinPerChar, type Annotated, type EnContent, type Level, type Poem, type ZhContent } from './content'
+import type { Kind } from './history'
+import { languageOf, type OwnText, type Readings } from './ownText'
 import { createText, createWordText, type PracticeText } from './practiceText'
+import { groupText } from './sentences'
 import { verseGroups } from './verse'
 
 export type ZhKind = 'poems' | 'sentences' | 'words'
@@ -8,8 +11,12 @@ export type EnKind = 'sentences' | 'words'
 /** 一轮练习 */
 export interface Round {
   text: PracticeText
-  /** 每个字的拼音，英文是空的 */
-  pinyin: readonly string[]
+  /** 每个字的拼音，英文是空的。null 表示没有提前标好，要用字典现标。 */
+  pinyin: readonly string[] | null
+  /** 用户手动改过的拼音 */
+  readings?: Readings
+  kind: Kind
+  level?: Level
   title?: string
   byline?: string
   /** 这一轮抽到的内容，下一轮尽量避开 */
@@ -49,6 +56,7 @@ function poemRound({ title, dynasty, author, paragraphs }: Poem): Round {
   return {
     text: { ...createText('zh', groups.flat()), paragraphStarts },
     pinyin: paragraphs.flatMap(pinyinPerChar),
+    kind: 'poems',
     title,
     byline: `${dynasty} · ${author}`,
     items: [title],
@@ -72,6 +80,8 @@ export function drawZh(
   return {
     text: kind === 'words' ? createWordText('zh', chunk(items, WORDS_PER_GROUP)) : createText('zh', items),
     pinyin: picked.flatMap(pinyinPerChar),
+    kind,
+    level: kind === 'words' ? level : undefined,
     items,
   }
 }
@@ -84,11 +94,25 @@ export function drawEn(
 ): Round {
   if (kind === 'words') {
     const items = sample(content.words[level], WORDS_PER_ROUND, random, (word) => previous.includes(word))
-    return { text: createWordText('en', chunk(items, WORDS_PER_GROUP)), pinyin: [], items }
+    return { text: createWordText('en', chunk(items, WORDS_PER_GROUP)), pinyin: [], kind, level, items }
   }
   const [passage] = sample(content.passages, 1, random, ({ title }) => previous.includes(title))
   const { title, sentences } = passage!
-  return { text: createText('en', sentences), pinyin: [], title, items: [title] }
+  return { text: createText('en', sentences), pinyin: [], kind, title, items: [title] }
+}
+
+/** 自己的文本：打完全文 */
+export function ownTextRound({ id, title, form, content, readings }: OwnText): Round {
+  const language = languageOf(form)
+  const { groups, paragraphStarts } = groupText(content, form)
+  return {
+    text: { ...createText(language, groups), paragraphStarts },
+    pinyin: language === 'zh' ? null : [],
+    readings,
+    kind: 'texts',
+    title,
+    items: [id],
+  }
 }
 
 /** 换一首：随机选一首别的 */

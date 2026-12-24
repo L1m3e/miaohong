@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { lineUnits } from '../core/lineUnits'
 import { firstMismatch, usesFullPinyin } from '../core/pinyin/letters'
 import type { Phonetics } from '../core/pinyin/syllable'
@@ -20,7 +21,7 @@ interface PracticeSessionProps {
   canCompare: boolean
   pinyinMode: PinyinMode
   recentCommits: readonly Commit[]
-  nextLabel: string
+  nextLabel: string | null
   onRepeat: (commits: readonly Commit[]) => void
   onNext: (commits: readonly Commit[]) => void
 }
@@ -53,7 +54,7 @@ export function PracticeSession(props: PracticeSessionProps) {
   const { typed, letters, commits } = session
   const finished = isFinished(session)
   const allCommits = [...recentCommits, ...commits].slice(-20)
-  const next = () => onNext(allCommits)
+  const next = () => (nextLabel === null ? onRepeat : onNext)(allCommits)
 
   // 打完以后按回车开始下一轮。用 ref 保存，这样不用每次输入都重新绑定事件。
   const enterRef = useRef<(() => void) | null>(null)
@@ -78,7 +79,7 @@ export function PracticeSession(props: PracticeSessionProps) {
   return (
     <>
       <div aria-live="polite">
-        {finished && <Results session={session} phonetics={canCompare ? phonetics : null} />}
+        {finished && <Results round={round} session={session} phonetics={canCompare ? phonetics : null} />}
       </div>
       {/* 点文字区的任何地方都能继续打字。键盘用户可以直接用 Tab 到达 textarea。 */}
       {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
@@ -94,6 +95,13 @@ export function PracticeSession(props: PracticeSessionProps) {
           <header className={`practice-heading ${text.language === 'zh' ? 'font-hanzi' : 'font-latin'}`}>
             <h2>{title}</h2>
             {byline && <p>{byline}</p>}
+            {round.kind === 'texts' && text.language === 'zh' && (
+              <p>
+                <Link to={`/texts/${round.items[0]}/pinyin`} className="border-b border-rule hover:border-ink">
+                  修改拼音
+                </Link>
+              </p>
+            )}
           </header>
         )}
         <p id="practice-text" className="sr-only">

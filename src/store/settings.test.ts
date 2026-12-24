@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { parseSettings } from './settings'
 
-const defaults = { pinyin: 'always', language: 'zh', zhKind: 'poems', enKind: 'sentences', level: 'easy', poem: '静夜思' }
+const defaults = { pinyin: 'always', language: 'zh', zhKind: 'poems', enKind: 'sentences', level: 'easy', poem: '静夜思', zhText: '', enText: '' }
 
 it('读出存下来的设置，没有的用默认值', () => {
   expect(parseSettings('{"pinyin":"never","poem":"春望"}')).toEqual({ ...defaults, pinyin: 'never', poem: '春望' })

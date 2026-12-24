@@ -12,8 +12,8 @@ export function App() {
     <HashRouter>
       <Routes>
         <Route element={<Layout />}>
-          {pages.map(({ path, Component }) => (
-            <Route key={path} path={path} element={<Component />} />
+          {pages.map(({ path, nested, Component }) => (
+            <Route key={path} path={nested ? `${path}/*` : path} element={<Component />} />
           ))}
           {RecorderPage && (
             <Route

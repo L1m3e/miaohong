@@ -4,8 +4,8 @@ import { useSyncExternalStore } from 'react'
 const choices = {
   pinyin: ['always', 'on-error', 'never'],
   language: ['zh', 'en'],
-  zhKind: ['poems', 'sentences', 'words'],
-  enKind: ['sentences', 'words'],
+  zhKind: ['poems', 'sentences', 'words', 'texts'],
+  enKind: ['sentences', 'words', 'texts'],
   level: ['easy', 'medium', 'hard'],
 } as const
 
@@ -14,6 +14,9 @@ type Choices = { [Key in keyof typeof choices]: (typeof choices)[Key][number] }
 export interface Settings extends Choices {
   /** 上次练的诗词 */
   poem: string
+  /** 上次练的自己的文本，中文和英文分开记。没有练过是空的。 */
+  zhText: string
+  enText: string
 }
 
 export type PinyinMode = Settings['pinyin']
@@ -32,7 +35,13 @@ export function parseSettings(stored: string | null): Settings {
     key,
     options.find((option) => option === value[key]) ?? options[0],
   ])
-  return { ...(Object.fromEntries(known) as Choices), poem: typeof value.poem === 'string' ? value.poem : '静夜思' }
+  const text = (key: string, fallback: string) => (typeof value[key] === 'string' ? value[key] : fallback)
+  return {
+    ...(Object.fromEntries(known) as Choices),
+    poem: text('poem', '静夜思'),
+    zhText: text('zhText', ''),
+    enText: text('enText', ''),
+  }
 }
 
 function load(): Settings {
@@ -43,10 +52,19 @@ function load(): Settings {
   }
 }
 
+/** 这个浏览器里有没有存过设置 */
+export function hasSavedSettings(): boolean {
+  try {
+    return localStorage.getItem(KEY) !== null
+  } catch {
+    return false
+  }
+}
+
 let current: Settings | undefined
 const listeners = new Set<() => void>()
 
-const getSettings = () => (current ??= load())
+export const getSettings = () => (current ??= load())
 
 function subscribe(listener: () => void) {
   listeners.add(listener)

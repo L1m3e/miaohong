@@ -5,6 +5,7 @@
 @import './theme.css';
 @import './cell.css';
 @import './practice.css';
+@import './history.css';
 
 @theme inline {
   --color-*: initial;

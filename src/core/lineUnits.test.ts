@@ -13,3 +13,7 @@ it('标点不会单独落到行首，左引号不会落到行尾', () => {
   expect(units('天——很……')).toEqual(['天——', '很……'])
   expect(units('')).toEqual([])
 })
+
+it('中文里的英文单词和数字不拆开', () => {
+  expect(units('在2024年用VS Code。')).toEqual(['在', '2024', '年', '用', 'VS', ' ', 'Code。'])
+})

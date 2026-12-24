@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createText, groupAt, splitChars } from './practiceText'
-import { charsPerMinute, completedGroups, scoreGroups, speed } from './score'
+import { accuracy, charsPerMinute, completedGroups, scoreGroups, speed } from './score'
 import { createSession, elapsedMs, isFinished, reduce, type Action, type Session } from './session'
 
 const run = (session: Session, ...actions: Action[]) => actions.reduce(reduce, session)
@@ -87,7 +87,8 @@ describe('退格', () => {
     expect(typedText(session)).toBe('床前明月光，')
     // 改对了，但仍然算错过一次
     expect(session.groups[0]).toMatchObject({ inputs: 7, wrongs: 1 })
-    expect(scoreGroups(session, 0, 0)).toMatchObject({ correct: 6, accuracy: 6 / 7 })
+    expect(scoreGroups(session, 0, 0)).toMatchObject({ correct: 6, inputs: 7, wrongs: 1 })
+    expect(accuracy(scoreGroups(session, 0, 0))).toBe(6 / 7)
   })
 
   it('按词删除，停在空格后面', () => {

@@ -9,7 +9,7 @@ export function Layout() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const page = pages.find(({ path }) => path === pathname)
+    const page = pages.find(({ path, nested }) => path === pathname || (nested && pathname.startsWith(`${path}/`)))
     document.title = page && page.path !== '/' ? `${page.label} · 描红` : '描红'
   }, [pathname])
 

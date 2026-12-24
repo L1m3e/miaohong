@@ -1,43 +1,22 @@
+import type { ReactNode } from 'react'
 import { OptionGroup } from '../components/OptionGroup'
-import type { Poem } from '../core/content'
 import { updateSettings, type Settings } from '../store/settings'
+import { kindNames, levelNames, toOptions } from './labels'
 
-const languages = [
-  { value: 'zh', label: '中文' },
-  { value: 'en', label: '英文' },
-] as const
-
-const zhKinds = [
-  { value: 'poems', label: '诗词' },
-  { value: 'sentences', label: '句子' },
-  { value: 'words', label: '词汇' },
-] as const
-
-const enKinds = [
-  { value: 'sentences', label: '短文' },
-  { value: 'words', label: '单词' },
-] as const
-
-const levels = [
-  { value: 'easy', label: '简单' },
-  { value: 'medium', label: '中等' },
-  { value: 'hard', label: '困难' },
-] as const
-
-const pinyinModes = [
-  { value: 'always', label: '一直显示' },
-  { value: 'on-error', label: '打错才显示' },
-  { value: 'never', label: '不显示' },
-] as const
+const languages = toOptions({ zh: '中文', en: '英文' })
+const pinyinModes = toOptions({ always: '一直显示', 'on-error': '打错才显示', never: '不显示' })
+const levels = toOptions(levelNames)
+const zhKinds = toOptions<Settings['zhKind']>(kindNames.zh)
+const enKinds = toOptions<Settings['enKind']>(kindNames.en)
 
 interface PracticeOptionsProps {
   settings: Settings
-  /** 还没加载好时是空的 */
-  poems: readonly Poem[]
+  /** 选某一首诗词，或者某一篇自己的文本 */
+  children?: ReactNode
 }
 
-export function PracticeOptions({ settings, poems }: PracticeOptionsProps) {
-  const { language, zhKind, enKind, level, pinyin, poem } = settings
+export function PracticeOptions({ settings, children }: PracticeOptionsProps) {
+  const { language, zhKind, enKind, level, pinyin } = settings
   const zh = language === 'zh'
   return (
     <div className="practice-options flex flex-col gap-y-2 text-[15px]">
@@ -62,26 +41,7 @@ export function PracticeOptions({ settings, poems }: PracticeOptionsProps) {
         {(zh ? zhKind : enKind) === 'words' && (
           <OptionGroup label="难度" showLabel options={levels} value={level} onChange={(value) => updateSettings({ level: value })} />
         )}
-        {zh && zhKind === 'poems' && (
-          <select
-            aria-label="选一首诗词"
-            value={poem}
-            onChange={(event) => updateSettings({ poem: event.target.value })}
-            className="poem-select"
-          >
-            {['唐', '宋'].map((dynasty) => (
-              <optgroup key={dynasty} label={dynasty === '唐' ? '唐诗' : '宋词'}>
-                {poems
-                  .filter((item) => item.dynasty === dynasty)
-                  .map(({ title, author }) => (
-                    <option key={title} value={title}>
-                      {title}（{author}）
-                    </option>
-                  ))}
-              </optgroup>
-            ))}
-          </select>
-        )}
+        {children}
       </div>
     </div>
   )

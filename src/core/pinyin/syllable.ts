@@ -18,3 +18,22 @@ export function splitSyllable(syllable: string): { initial: string; final: strin
   const initial = /^(?:[zcs]h|[bpmfdtnlgkhjqxrzcsyw])(?=[aeiouv])/.exec(syllable)?.[0] ?? ''
   return { initial, final: syllable.slice(initial.length) }
 }
+
+const finals = new Set(
+  'a o e ai ei ao ou an en ang eng ong er i ia ie iao iu ian in iang ing iong u ua uo uai ui uan un uang ue v ve van vn'.split(' '),
+)
+
+const toneMarks = ['\u0304', '\u0301', '\u030C', '\u0300']
+
+/** 把用户输入的拼音变成带声调的写法：zhao1 → zhāo，lv4 → lǜ，de → de。不是拼音就返回 null。 */
+export function parsePinyin(input: string): string | null {
+  const text = input.trim().toLowerCase()
+  const plain = plainPinyin(text.replace(/[0-5]$/, ''))
+  if (!finals.has(splitSyllable(plain).final)) return null
+  if (!/[1-4]$/.test(text)) return /\p{M}/u.test(text.normalize('NFD')) ? text.normalize('NFC') : plain.replace('v', 'ü')
+
+  // 声调标在 a 或 e 上；没有的话，ou 标在 o 上，其他标在最后一个韵母上
+  const place = /[ae]/.exec(plain)?.index ?? (plain.includes('ou') ? plain.indexOf('o') : plain.search(/[iouv][^iouv]*$/))
+  const marked = plain.slice(0, place + 1) + toneMarks[Number(text.at(-1)) - 1]! + plain.slice(place + 1)
+  return marked.replace('v', 'u\u0308').normalize('NFC')
+}

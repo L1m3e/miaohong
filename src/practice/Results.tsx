@@ -1,11 +1,14 @@
 import { useLayoutEffect } from 'react'
+import { BackupReminder } from '../backup/BackupReminder'
 import type { MistakeType } from '../core/pinyin/compare'
 import { countMistakes } from '../core/pinyin/mistakes'
 import type { Phonetics } from '../core/pinyin/syllable'
 import { groupStart, type PracticeText } from '../core/practiceText'
 import { charsPerMinute, commonMistakes, scoreGroups, speed } from '../core/score'
+import type { Round } from '../core/round'
 import type { Session } from '../core/session'
 import { formatAccuracy, formatTime, speedUnit } from './format'
+import { useSavedResult } from './useSavedResult'
 
 const mistakeNames: [MistakeType, string][] = [
   ['nasal', '前后鼻音'],
@@ -16,6 +19,7 @@ const mistakeNames: [MistakeType, string][] = [
 ]
 
 interface ResultsProps {
+  round: Round
   session: Session
   /** 不能比较读音时是 null，不显示错误分类 */
   phonetics: Phonetics | null
@@ -33,10 +37,11 @@ function groupText({ chars, wordEnds = [] }: PracticeText, start: number, end: n
 const showChar = (char: string) => (char === ' ' ? '空格' : char)
 
 /** 打完一轮后的总成绩 */
-export function Results({ session, phonetics }: ResultsProps) {
+export function Results({ round, session, phonetics }: ResultsProps) {
   const { text, commits } = session
   const { language, groupEnds } = text
   const total = scoreGroups(session, 0, groupEnds.length - 1)
+  const saved = useSavedResult(round, total)
   const mistakes = phonetics && countMistakes(session, phonetics)
   const types = mistakeNames.filter(([type]) => mistakes?.[type])
   const common = commonMistakes(text, commits)
@@ -112,6 +117,9 @@ export function Results({ session, phonetics }: ResultsProps) {
             })}
           </ol>
         </div>
+      </div>
+      <div className="mt-6 -mb-6 empty:hidden">
+        {saved ? <BackupReminder /> : <p>这次的成绩没有存下来，浏览器可能不允许这个网站保存数据。</p>}
       </div>
     </section>
   )

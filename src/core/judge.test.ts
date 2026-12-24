@@ -34,6 +34,14 @@ describe('judge', () => {
     expect(judge(',', '，', false)).toBe('wrong-ime')
   })
 
+  it('自己的文本里有两种输入法都不好打的字符时，打什么都能往前走，不会卡住', () => {
+    expect(judge('é', 'e', false)).toBe('wrong')
+    expect(judge('é', 'é', false)).toBe('correct')
+    expect(judge('e', 'é', false)).toBe('wrong')
+    expect(judge('★', '星', false)).toBe('wrong')
+    expect(judge('★', 'x', false)).toBe('wrong')
+  })
+
   it('选字后多按的数字键、空格和回车不算', () => {
     expect(judge('明', '1', false)).toBe('ignored')
     expect(judge('明', ' ', false)).toBe('ignored')

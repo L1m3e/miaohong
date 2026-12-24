@@ -75,7 +75,7 @@ function HanziGroup(props: TextGroupProps) {
 
 function LatinGroup(props: TextGroupProps) {
   return (
-    <p className="latin-line">
+    <p className={`latin-line ${props.startsParagraph ? 'latin-paragraph' : ''}`}>
       {props.chars.map((char, index) => (
         // 字的位置不会变，序号就是它的身份
         // oxlint-disable-next-line react/no-array-index-key

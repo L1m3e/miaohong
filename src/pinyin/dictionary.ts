@@ -16,6 +16,9 @@ export function annotate(chars: readonly string[]): string[] {
   })
 }
 
+/** 一个字的所有读音，带声调 */
+export const tonedReadings = (char: string): string[] => pinyin(char, { type: 'array', multiple: true })
+
 /** 字典里没有，但输入法里可以这样打的读音 */
 const extraReadings: Record<string, string[]> = { 嗯: ['en'] }
 

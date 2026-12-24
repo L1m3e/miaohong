@@ -49,7 +49,8 @@ function LiveScore({ session }: { session: Session }) {
 
 interface StatusBarProps {
   session: Session
-  nextLabel: string
+  /** null 时只有重来按钮 */
+  nextLabel: string | null
   onRepeat: () => void
   onNext: () => void
 }
@@ -63,11 +64,13 @@ export function StatusBar({ session, nextLabel, onRepeat, onNext }: StatusBarPro
       {!finished && <LiveScore session={session} />}
       <div className="ml-auto flex gap-6">
         <button type="button" onClick={onRepeat} className={button}>
-          {finished ? '再打一遍' : '重来'}
+          {finished ? `再打一遍${nextLabel === null ? '（Enter）' : ''}` : '重来'}
         </button>
-        <button type="button" onClick={onNext} className={button}>
-          {finished ? `${nextLabel}（Enter）` : nextLabel}
-        </button>
+        {nextLabel !== null && (
+          <button type="button" onClick={onNext} className={button}>
+            {finished ? `${nextLabel}（Enter）` : nextLabel}
+          </button>
+        )}
       </div>
     </div>
   )
