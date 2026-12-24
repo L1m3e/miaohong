@@ -60,15 +60,17 @@ export function diffSyllables(expected: string, typed: string): LetterPart[] {
 
 /**
  * 比较正确读音和打出的字的读音，不看声调。
- * readings 是打出的字的所有读音，有一个相同就算同音字。
- * spelled 是用户实际打的读音。多音字的读音都不对时，优先用它。
+ * readings 是打出的字的所有读音，spelled 是用户实际打的那个读音，不一定知道。
+ * 知道时只看它："清"打成"亲"，打的是 qin，就是前后鼻音错误，虽然"亲家"的"亲"读 qìng。
+ * 不知道时，有一个读音相同就算同音字。
  * 有一边不是汉字时没法比较，返回 null。
  */
 export function compareReadings(expected: string, readings: readonly string[], spelled?: string): Comparison | null {
   if (expected === '' || readings.length === 0) return null
   const target = plainPinyin(expected)
-  if (readings.includes(target)) return { kind: 'homophone' }
-  const typed = spelled !== undefined && readings.includes(spelled) ? spelled : readings[0]!
+  const known = spelled !== undefined && readings.includes(spelled) ? spelled : null
+  if (known === null ? readings.includes(target) : known === target) return { kind: 'homophone' }
+  const typed = known ?? readings[0]!
   return { kind: 'different', typed, parts: diffSyllables(target, typed) }
 }
 

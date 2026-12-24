@@ -95,6 +95,24 @@ test('拼音字典下载失败时，照样可以练习', async ({ page }) => {
   await expect(pinyin(page)).toHaveText(['', '', '', '', '', ''])
 })
 
+test('多音字按实际打的读音判断', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', '只有 Chromium 能模拟输入法')
+  await openPractice(page)
+  const ime = await createIme(page)
+  await page.keyboard.insertText('床前明月光，疑是地上霜。举头望明月，低头思故乡。')
+  await expect(cells(page, 'current')).toHaveText('清')
+
+  await ime.compose('qin')
+  await ime.commit('亲')
+  await expect(below(page)).toHaveText('qing')
+  expect(await typedPinyin(page)).toEqual(['qin[g]'])
+
+  await page.keyboard.press('Backspace')
+  await ime.compose('qing')
+  await ime.commit('亲')
+  await expect(below(page)).toHaveText('亲同音字')
+})
+
 test.describe('选字之前的提醒', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', '只有 Chromium 能模拟输入法')
 

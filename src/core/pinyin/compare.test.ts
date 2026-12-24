@@ -59,11 +59,17 @@ describe('比较两个字的读音', () => {
     expect(compare('yuán', '远')).toEqual({ kind: 'homophone' })
   })
 
-  it('多音字有一个读音相同，就算同音字', () => {
+  it('不知道用户打的是哪个读音时，多音字有一个读音相同就算同音字', () => {
     expect(compare('háng', '行')).toEqual({ kind: 'homophone' })
     expect(compare('xíng', '行')).toEqual({ kind: 'homophone' })
-    // "亲家"的"亲"读 qìng，所以按这条规则，"清"打成"亲"不算前后鼻音错误
-    expect(compare('qīng', '亲', 'qin')).toEqual({ kind: 'homophone' })
+  })
+
+  it('知道用户打的是哪个读音时，按那个读音判断', () => {
+    // "亲家"的"亲"读 qìng
+    expect(compare('qīng', '亲')).toEqual({ kind: 'homophone' })
+    expect(compare('qīng', '亲', 'qing')).toEqual({ kind: 'homophone' })
+    expect(compare('qīng', '亲', 'qin')).toMatchObject({ kind: 'different', typed: 'qin' })
+    expect(classify('qīng', compare('qīng', '亲', 'qin'))).toEqual(['nasal'])
   })
 
   it('多音字的读音都不对时，显示用户实际打的那个', () => {
