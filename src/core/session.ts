@@ -1,4 +1,5 @@
 import { judge } from './judge'
+import { isLetters } from './pinyin/letters'
 import { groupAt, groupStart, splitChars, type PracticeText } from './practiceText'
 
 /** 用户做的事。at 是发生的时间（毫秒），由外面传入，方便测试。 */
@@ -17,6 +18,10 @@ export interface Session {
   /** 已经打出来的字，长度就是当前位置 */
   typed: readonly string[]
   letters: string
+  /** 这次拼写最后一次全是字母时的内容。分几次选字时，前面的字母会变成字，所以要另外记下来。 */
+  spelling: string
+  /** 这一轮每一次得到文字的记录，按时间排列。改掉的也在里面。 */
+  commits: readonly Commit[]
   /** 每一组：用时、输入次数、其中打错的次数 */
   groups: readonly GroupRecord[]
   /** 从上一次选字到现在的用时，还没有分给任何一组 */
@@ -25,6 +30,15 @@ export interface Session {
   lastAt: number | null
   /** 输入法不对时提示要切换到哪一种 */
   imeHint: 'chinese' | 'english' | null
+}
+
+export interface Commit {
+  /** 选字之前打的字母，可能带空格。直接打出来的文字没有字母，是空字符串。 */
+  letters: string
+  /** 第一个字在 text.chars 里的位置 */
+  start: number
+  /** 得到的字，不包括被忽略的 */
+  chars: readonly string[]
 }
 
 export interface GroupRecord {
@@ -41,6 +55,8 @@ export function createSession(text: PracticeText): Session {
     text,
     typed: [],
     letters: '',
+    spelling: '',
+    commits: [],
     groups: text.groupEnds.map(() => ({ ms: 0, inputs: 0, wrongs: 0 })),
     pendingMs: 0,
     lastAt: null,
@@ -85,9 +101,10 @@ export function reduce(session: Session, action: Action): Session {
 
 function compose(session: Session, letters: string, at: number): Session {
   const next = letters === '' ? tickIfRunning(session, at) : tick(session, at)
-  if (letters === '') return { ...next, letters }
+  if (letters === '') return { ...next, letters, spelling: '' }
+  const spelling = isLetters(letters) ? letters : session.spelling
   // 出现了拼写，说明开着中文输入法：打英文时提示切换，打中文时说明已经切换好了
-  return { ...next, letters, imeHint: session.text.language === 'en' ? 'english' : null }
+  return { ...next, letters, spelling, imeHint: session.text.language === 'en' ? 'english' : null }
 }
 
 function commit(session: Session, input: string, direct: boolean, at: number): Session {
@@ -120,7 +137,7 @@ function commit(session: Session, input: string, direct: boolean, at: number): S
 
   if (judged.size === 0) {
     // 被忽略的空格、数字不能让之前的提示消失
-    return { ...tickIfRunning(session, at), letters: '', imeHint: imeHint ?? session.imeHint }
+    return { ...tickIfRunning(session, at), letters: '', spelling: '', imeHint: imeHint ?? session.imeHint }
   }
 
   // 一次选字可能跨过几组，用时按每组的字数分，否则后一组的速度会虚高
@@ -135,7 +152,17 @@ function commit(session: Session, input: string, direct: boolean, at: number): S
       wrongs: group.wrongs + added.wrongs,
     }
   })
-  const next: Session = { ...ticked, typed, groups, pendingMs: 0, letters: '', imeHint }
+  const added: Commit = { letters: session.spelling, start: session.typed.length, chars: typed.slice(session.typed.length) }
+  const next: Session = {
+    ...ticked,
+    typed,
+    groups,
+    commits: [...session.commits, added],
+    pendingMs: 0,
+    letters: '',
+    spelling: '',
+    imeHint,
+  }
   return isFinished(next) ? { ...next, lastAt: null } : next
 }
 

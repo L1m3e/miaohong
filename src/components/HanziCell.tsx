@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 export type CellState = 'todo' | 'current' | 'ok' | 'wrong'
 
 interface HanziCellProps {
@@ -6,7 +8,7 @@ interface HanziCellProps {
   pinyin?: string
   state?: CellState
   /** 显示在字下方的内容，例如打成了哪个字 */
-  below?: string
+  below?: ReactNode
 }
 
 export function HanziCell({ char, pinyin, state = 'ok', below }: HanziCellProps) {

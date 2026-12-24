@@ -12,12 +12,12 @@ export function usePracticeFonts({ language, chars }: PracticeText): boolean {
   useEffect(() => {
     let cancelled = false
     const text = chars.join('')
-    // 中文模式还要显示正在拼写的字母
+    // 中文模式还要显示拼音和正在拼写的字母
     const requests: FontRequest[] =
       language === 'zh'
         ? [
             { font: hanzi, text },
-            { font: latin, text: 'abcdefghijklmnopqrstuvwxyz' },
+            { font: latin, text: 'abcdefghijklmnopqrstuvwxyzāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ' },
           ]
         : [{ font: latin, text }]
     void loadFonts(requests).then(() => {

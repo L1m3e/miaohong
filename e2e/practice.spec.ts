@@ -1,25 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
+import { cells, createIme, openPractice as open, status } from './helpers'
 
-async function open(page: Page, language: '中文' | '英文' = '中文') {
-  await page.goto('/')
-  if (language === '英文') await page.getByRole('button', { name: '英文' }).click()
-  await expect(page.getByTestId('practice')).toHaveAttribute('data-ready', 'true')
-  await expect(page.getByRole('textbox')).toBeFocused()
-}
-
-/** 用 Chromium 的调试接口模拟输入法。它会触发真正的 composition 事件，但没有候选框。 */
-async function createIme(page: Page) {
-  const client = await page.context().newCDPSession(page)
-  return {
-    compose: (letters: string) =>
-      client.send('Input.imeSetComposition', { text: letters, selectionStart: letters.length, selectionEnd: letters.length }),
-    commit: (text: string) => client.send('Input.insertText', { text }),
-  }
-}
-
-const cells = (page: Page, state: string) => page.locator(`.practice-text .cell[data-state="${state}"] .cell-char`)
 const letters = (page: Page, state: string) => page.locator(`.latin-line [data-state="${state}"]`)
-const status = (page: Page, label: string) => page.locator('.status-bar p').filter({ hasText: label })
 
 test.describe('中文，用模拟的输入法', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', '只有 Chromium 能模拟输入法')
@@ -36,7 +18,7 @@ test.describe('中文，用模拟的输入法', () => {
     await expect(page.locator('.input-letters')).toHaveCount(0)
     await expect(cells(page, 'ok')).toHaveText(['床', '明'])
     await expect(cells(page, 'wrong')).toHaveText(['前'])
-    await expect(page.locator('.cell[data-state="wrong"] .cell-below')).toHaveText('钱')
+    await expect(page.locator('.cell[data-state="wrong"] .cell-below')).toHaveText('钱同音字')
     await expect(cells(page, 'current')).toHaveText('月')
   })
 

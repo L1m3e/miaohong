@@ -6,6 +6,8 @@ interface InputLayerProps {
   textareaRef: RefObject<HTMLTextAreaElement | null>
   language: Language
   letters: string
+  /** 从第几个字母开始和要打的字对不上。没有就是 null。 */
+  mismatch: number | null
   hint: string
   onFocusChange: (focused: boolean) => void
 }
@@ -16,7 +18,7 @@ interface InputLayerProps {
  * 系统的候选框会出现在 textarea 下方，所以 textarea 要放在字母这一行，才不会挡住字母。
  */
 export function InputLayer(props: InputLayerProps) {
-  const { textareaRef, language, letters, hint, onFocusChange } = props
+  const { textareaRef, language, letters, mismatch, hint, onFocusChange } = props
   const layerRef = useRef<HTMLDivElement>(null)
   const labelRef = useRef<HTMLSpanElement>(null)
 
@@ -68,7 +70,14 @@ export function InputLayer(props: InputLayerProps) {
         onBlur={() => onFocusChange(false)}
       />
       <span ref={labelRef} className={letters ? 'input-letters' : 'input-hint'} aria-live="polite">
-        {letters || hint}
+        {letters ? (
+          <>
+            {letters.slice(0, mismatch ?? letters.length)}
+            {mismatch !== null && <span className="input-mismatch">{letters.slice(mismatch)}</span>}
+          </>
+        ) : (
+          hint
+        )}
       </span>
     </div>
   )

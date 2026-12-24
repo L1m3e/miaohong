@@ -2,7 +2,13 @@ import { memo } from 'react'
 import { HanziCell, type CellState } from '../components/HanziCell'
 import { judge } from '../core/judge'
 import { lineUnits } from '../core/lineUnits'
+import { compareReadings } from '../core/pinyin/compare'
+import { spelledAt } from '../core/pinyin/letters'
+import type { Phonetics } from '../core/pinyin/syllable'
 import type { Language } from '../core/practiceText'
+import type { Commit } from '../core/session'
+import type { PinyinMode } from '../store/settings'
+import { TypedInstead } from './TypedInstead'
 
 interface TextGroupProps {
   language: Language
@@ -11,6 +17,13 @@ interface TextGroupProps {
   typed: readonly string[]
   /** 当前位置在这一组里 */
   active: boolean
+  /** 这一组第一个字在整段文字里的位置 */
+  start: number
+  /** 和这一组有关的选字记录 */
+  commits: readonly Commit[]
+  /** 只有中文有。字典还没加载好时是 null。 */
+  phonetics: Phonetics | null
+  pinyinMode: PinyinMode
 }
 
 function stateOf({ chars, typed, active }: TextGroupProps, index: number): CellState {
@@ -19,16 +32,35 @@ function stateOf({ chars, typed, active }: TextGroupProps, index: number): CellS
 }
 
 function HanziGroup(props: TextGroupProps) {
-  const { chars, typed } = props
+  const { chars, typed, start: groupStart, commits, phonetics, pinyinMode } = props
+
+  const cell = (index: number) => {
+    const state = stateOf(props, index)
+    const wrong = state === 'wrong'
+    const position = groupStart + index
+    const pinyin = phonetics?.pinyin[position] ?? ''
+    const shown = pinyinMode === 'always' || (pinyinMode === 'on-error' && wrong)
+    const char = typed[index]
+    const comparison =
+      wrong && phonetics && char !== undefined
+        ? compareReadings(pinyin, phonetics.readingsOf(char), spelledAt(commits, position, phonetics.readingsOf))
+        : null
+    return (
+      <HanziCell
+        key={index}
+        char={chars[index]!}
+        pinyin={shown ? pinyin : undefined}
+        state={state}
+        below={wrong && char !== undefined && <TypedInstead char={char} comparison={comparison} />}
+      />
+    )
+  }
+
   return (
     <div className="cells">
       {lineUnits(chars).map(({ start, end }) => (
         <span key={start} className="cell-unit">
-          {chars.slice(start, end).map((char, offset) => {
-            const index = start + offset
-            const state = stateOf(props, index)
-            return <HanziCell key={index} char={char} state={state} below={state === 'wrong' ? typed[index] : undefined} />
-          })}
+          {Array.from({ length: end - start }, (_, offset) => cell(start + offset))}
         </span>
       ))}
     </div>
@@ -49,12 +81,18 @@ function LatinGroup(props: TextGroupProps) {
   )
 }
 
-const sameItems = (a: readonly string[], b: readonly string[]) =>
+const sameItems = (a: readonly unknown[], b: readonly unknown[]) =>
   a === b || (a.length === b.length && a.every((item, index) => item === b[index]))
 
 /** 每次输入只重画有变化的那一组。 */
 export const TextGroup = memo(
   (props: TextGroupProps) => (props.language === 'zh' ? <HanziGroup {...props} /> : <LatinGroup {...props} />),
-  (a, b) => a.chars === b.chars && a.active === b.active && sameItems(a.typed, b.typed),
+  (a, b) =>
+    a.chars === b.chars &&
+    a.active === b.active &&
+    a.phonetics === b.phonetics &&
+    a.pinyinMode === b.pinyinMode &&
+    sameItems(a.typed, b.typed) &&
+    sameItems(a.commits, b.commits),
 )
 TextGroup.displayName = 'TextGroup'

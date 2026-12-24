@@ -72,6 +72,41 @@
   color: var(--cinnabar);
 }
 
+/* 打错时，正确的拼音要看得清楚，方便和下面打成的拼音对照 */
+.cell[data-state='wrong'] .cell-pinyin {
+  color: var(--ink);
+}
+
+/* 打成的拼音，和上方的正确拼音一样大（0.42 × 0.857 = 0.36em） */
+.typed-pinyin {
+  font-family: var(--font-latin);
+  font-size: 0.857em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.typed-pinyin [data-kind='wrong'] {
+  font-weight: 650;
+  color: var(--cinnabar);
+  text-decoration: underline 1.5px;
+  text-underline-offset: 0.15em;
+}
+
+.typed-pinyin [data-kind='missing'] {
+  display: inline-block;
+  margin-inline: 1px;
+  padding-inline: 1px;
+  border: 1px dashed currentcolor;
+  color: var(--cinnabar);
+  line-height: 1;
+}
+
+.typed-note {
+  margin-left: 0.15em;
+  font-size: max(10px, 0.62em);
+  white-space: nowrap;
+}
+
 /* 标点和它前后的字放在一起，换行时不拆开 */
 .cell-unit {
   display: flex;

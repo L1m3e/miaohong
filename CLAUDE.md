@@ -64,7 +64,7 @@ React、TypeScript、Vite、Tailwind CSS、React Router、Dexie、pinyin-pro、V
 
 ## 拼音
 
-- 用 pinyin-pro，设置 `toneSandhi: false`，只在中文模式下加载。
+- 用 pinyin-pro，设置 `toneSandhi: false`，只在中文模式下加载。它只出现在 `src/pinyin/dictionary.ts`，这个文件只能用 `import()` 加载；`src/core/` 通过参数 `readingsOf` 查读音。
 - 显示方式：一直显示（默认）、打错才显示、不显示。标点上方留空。
 - 每个字的格子宽度固定，是汉字字号的 1.5 倍。Source Serif 4 的 chuáng 宽度是拼音字号的 3.5 倍，要用 chuáng、zhuāng、shuāng 连在一起检查。
 - 比较读音时忽略声调，ü 和 v 算一样。打出的字是多音字时，有一个读音和正确读音相同就算同音字。

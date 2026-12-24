@@ -8,6 +8,9 @@
 .practice-groups .cells {
   /* 格子两边有留白，往左移一点，让字和标题对齐 */
   margin-left: -0.25em;
+  /* 打成的拼音在字的下方，正确的拼音在字的上方。行之间要拉开，才看得出哪个拼音属于哪一行。 */
+  row-gap: 0.4em;
+  margin-bottom: 0.4em;
 }
 
 .practice-groups {
@@ -94,6 +97,13 @@
 
 .input-letters {
   border-bottom: 1px solid var(--ink);
+}
+
+/* 和要打的字对不上的字母。只是提醒，所以用虚线，和打错的波浪线区分开。 */
+.input-mismatch {
+  color: var(--cinnabar);
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 0.2em;
 }
 
 .input-hint:not(:empty) {

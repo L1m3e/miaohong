@@ -4,7 +4,7 @@
 
 网址：https://miaohong.duckdns.org
 
-> 正在开发。现在可以用几句固定的中文和英文练习，拼音对照、词库和诗词还没有加入。
+> 正在开发。现在可以用几句固定的中文和英文练习，中文带拼音和读音对照。词库和诗词还没有加入。
 
 ## 在本地运行
 
@@ -40,3 +40,7 @@ npm run check
 | Source Serif 4 | 拼音、英文 | `@fontsource-variable/source-serif-4` |
 | Noto Serif SC 思源宋体 | 中文内容和标题 | `@fontsource-variable/noto-serif-sc` |
 | Figtree | 菜单、按钮、数据 | `@fontsource-variable/figtree` |
+
+## 拼音来源
+
+拼音和多音字的读音来自 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)，MIT 许可，全文在 [public/licenses](public/licenses)。

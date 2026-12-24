@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { readCommit, usesFullPinyin } from '../core/pinyin/letters'
 import { createText, splitChars } from '../core/practiceText'
 import { createSession, elapsedMs, isFinished, reduce, type Action, type Session } from '../core/session'
+import { readingsOf } from '../pinyin/dictionary'
 import { InputReader } from './inputReader'
 import type { RecordingFile } from './recording'
 
@@ -67,6 +69,21 @@ describe.each(['chrome', 'safari'])('重放 %s 的录制', (browser) => {
     expect(lettersOf(actions)).toContain('床qian ming yue guang')
     expect(actions.filter(({ type }) => type === 'commit')).toHaveLength(1)
     expect(practise('partial', '床前明月光').groups[0]).toMatchObject({ inputs: 5, wrongs: 0 })
+  })
+
+  it('记下选字之前打的字母，分几次选也完整', () => {
+    for (const id of ['whole-line', 'partial']) {
+      const [commit] = practise(id, '床前明月光').commits
+      expect(readCommit(commit!, readingsOf)).toEqual(['chuang', 'qian', 'ming', 'yue', 'guang'])
+    }
+  })
+
+  it('连续快打：认得出是全拼', () => {
+    const { commits } = practise('fast', '春眠不觉晓，', '处处闻啼鸟。')
+    // Safari 那次把 chuchu 打成了 chuhcu，前面有 3 次全拼，后面只有 2 次
+    const typo = commits.findIndex(({ letters }) => letters.replaceAll(' ', '') === 'chuhcu')
+    expect(usesFullPinyin(typo === -1 ? commits : commits.slice(0, typo), readingsOf)).toBe(true)
+    if (typo !== -1) expect(usesFullPinyin(commits, readingsOf)).toBe(false)
   })
 
   it('标点：全部认出来，英文的点不算错，并提示切换输入法', () => {

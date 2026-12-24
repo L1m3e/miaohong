@@ -1,16 +1,11 @@
-import { expect, test, type Page } from '@playwright/test'
-
-async function openPractice(page: Page) {
-  await page.goto('/')
-  await expect(page.getByTestId('practice')).toHaveAttribute('data-ready', 'true')
-  return page.locator('.practice-text .cells').first()
-}
+import { expect, test } from '@playwright/test'
+import { openPractice } from './helpers'
 
 test('显示之前，这一行要用的字体已经加载好', async ({ page }) => {
   await openPractice(page)
   const loaded = await page.evaluate(() => ({
     hanzi: document.fonts.check("40px 'Noto Serif SC Variable'", '床前明月光，'),
-    letters: document.fonts.check("16px 'Source Serif 4 Variable'", 'chuang qian ming yue guang'),
+    letters: document.fonts.check("16px 'Source Serif 4 Variable'", 'chuáng qián míng yuè guāng'),
   }))
   expect(loaded).toEqual({ hanzi: true, letters: true })
 })
@@ -18,7 +13,8 @@ test('显示之前，这一行要用的字体已经加载好', async ({ page }) 
 for (const width of [1280, 360]) {
   test(`最宽的拼音连在一起也不重叠，窗口宽 ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
-    const line = await openPractice(page)
+    await openPractice(page)
+    const line = page.locator('.practice-text .cells').first()
 
     // 把前四个字换成最宽的拼音，量每个拼音实际占的位置
     const result = await line.evaluate(async (element) => {
