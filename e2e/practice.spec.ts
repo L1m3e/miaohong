@@ -178,10 +178,13 @@ test('英文：打错、退格、打完一整轮，再按回车重来', async ({
   await expect(letters(page, 'ok')).toHaveCount(3)
 })
 
-test('用 Option + 退格删一个词', async ({ page }) => {
+// 删一个词的快捷键：Mac 是 Option + 退格，Windows 和 Linux（GitHub CI）是 Ctrl + 退格
+const deleteWordKey = process.platform === 'darwin' ? 'Alt+Backspace' : 'Control+Backspace'
+
+test('用快捷键删一个词', async ({ page }) => {
   await open(page, '英文')
   await page.keyboard.type('The morn')
-  await page.keyboard.press('Alt+Backspace')
+  await page.keyboard.press(deleteWordKey)
   await expect(letters(page, 'ok')).toHaveCount(4)
 })
 
